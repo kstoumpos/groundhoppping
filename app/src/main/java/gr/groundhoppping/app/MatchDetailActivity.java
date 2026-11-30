@@ -13,6 +13,12 @@ import android.content.res.ColorStateList;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 import androidx.core.widget.ImageViewCompat;
+import androidx.fragment.app.FragmentManager;
+
+import com.google.android.gms.maps.CameraUpdateFactory;
+import com.google.android.gms.maps.SupportMapFragment;
+import com.google.android.gms.maps.model.LatLng;
+import com.google.android.gms.maps.model.MarkerOptions;
 
 import java.io.UnsupportedEncodingException;
 import java.net.URLEncoder;
@@ -66,9 +72,54 @@ public class MatchDetailActivity extends AppCompatActivity {
             behaveDerbyRow.setVisibility(View.GONE);
         }
 
+        LinearLayout vibeRow = findViewById(R.id.vibe_row);
+        if (match.vibeNote != null) {
+            vibeRow.setVisibility(View.VISIBLE);
+            ((TextView) findViewById(R.id.txt_vibe)).setText(match.vibeNote);
+        } else {
+            vibeRow.setVisibility(View.GONE);
+        }
+
+        LinearLayout doorPriceRow = findViewById(R.id.door_price_row);
+        if (match.doorPrice != null) {
+            doorPriceRow.setVisibility(View.VISIBLE);
+            ((TextView) findViewById(R.id.txt_door_price)).setText(match.doorPrice);
+        } else {
+            doorPriceRow.setVisibility(View.GONE);
+        }
+
+        setUpVenueMap(match);
+
         ImageView back = findViewById(R.id.btn_back);
         ImageViewCompat.setImageTintList(back, ColorStateList.valueOf(
                 ContextCompat.getColor(this, R.color.cream)));
+    }
+
+    private void setUpVenueMap(Match match) {
+        View mapFragmentView = findViewById(R.id.venue_map_fragment);
+        View mapFallback = findViewById(R.id.txt_map_preview_fallback);
+
+        if (match.lat == null || match.lng == null) {
+            mapFragmentView.setVisibility(View.GONE);
+            mapFallback.setVisibility(View.VISIBLE);
+            return;
+        }
+
+        mapFragmentView.setVisibility(View.VISIBLE);
+        mapFallback.setVisibility(View.GONE);
+
+        FragmentManager fragmentManager = getSupportFragmentManager();
+        SupportMapFragment mapFragment = (SupportMapFragment) fragmentManager.findFragmentById(R.id.venue_map_fragment);
+        if (mapFragment == null) {
+            return;
+        }
+        LatLng venuePosition = new LatLng(match.lat, match.lng);
+        mapFragment.getMapAsync(map -> {
+            map.getUiSettings().setAllGesturesEnabled(false);
+            map.getUiSettings().setMapToolbarEnabled(false);
+            map.addMarker(new MarkerOptions().position(venuePosition));
+            map.moveCamera(CameraUpdateFactory.newLatLngZoom(venuePosition, 15f));
+        });
     }
 
     private void shareMatch(Match match) {

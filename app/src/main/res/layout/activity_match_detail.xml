@@ -302,6 +302,33 @@
                     android:textSize="13sp"
                     android:textColor="@color/cream"
                     android:text="@string/behave_tip_3" />
+
+                <LinearLayout
+                    android:id="@+id/vibe_row"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_marginTop="14dp"
+                    android:visibility="gone"
+                    tools:visibility="visible">
+
+                    <TextView
+                        android:textSize="11sp"
+                        android:textStyle="bold"
+                        android:textAllCaps="true"
+                        android:letterSpacing="0.06"
+                        android:textColor="@color/cream_dim"
+                        android:text="@string/label_vibe" />
+
+                    <TextView
+                        android:id="@+id/txt_vibe"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:textSize="13sp"
+                        android:textColor="@color/cream"
+                        tools:text="Loud ultras section behind the south goal — join in or keep clear." />
+                </LinearLayout>
             </LinearLayout>
 
             <!-- Venue info -->
@@ -330,13 +357,49 @@
                     android:textColor="@color/cream"
                     tools:text="Agia Sophia Stadium · Nea Filadelfeia" />
 
+                <LinearLayout
+                    android:id="@+id/door_price_row"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_marginTop="14dp"
+                    android:visibility="gone"
+                    tools:visibility="visible">
+
+                    <TextView
+                        android:textSize="11sp"
+                        android:textStyle="bold"
+                        android:textAllCaps="true"
+                        android:letterSpacing="0.06"
+                        android:textColor="@color/cream_dim"
+                        android:text="@string/label_door_price" />
+
+                    <TextView
+                        android:id="@+id/txt_door_price"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:textSize="13sp"
+                        android:textColor="@color/cream"
+                        tools:text="€5 at the gate" />
+                </LinearLayout>
+
                 <FrameLayout
                     android:layout_width="match_parent"
                     android:layout_height="120dp"
                     android:layout_marginTop="14dp"
-                    android:background="@drawable/bg_map_placeholder">
+                    android:background="@drawable/bg_map_placeholder"
+                    android:clipChildren="true">
+
+                    <fragment
+                        android:id="@+id/venue_map_fragment"
+                        android:name="com.google.android.gms.maps.SupportMapFragment"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:visibility="gone" />
 
                     <TextView
+                        android:id="@+id/txt_map_preview_fallback"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_gravity="center"
