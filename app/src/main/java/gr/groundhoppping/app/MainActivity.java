@@ -19,18 +19,21 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
-/** Home screen: the weekly Match Radar feed. Sample fixtures until a real backend exists. */
+import gr.groundhoppping.app.data.FixtureRepository;
+
+/** Home screen: the weekly Match Radar feed, loaded live from the groundhopping.gr WordPress site. */
 public class MainActivity extends AppCompatActivity {
 
     @Nullable
     private Match.Tier selectedTier = null;
 
+    private List<Match> allMatches = new ArrayList<>();
     private RadarAdapter adapter;
     private TextView chipAll;
     private TextView chipPro;
     private TextView chipAmateur;
     private TextView chipWomens;
-    private View emptyState;
+    private TextView emptyState;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -44,6 +47,8 @@ public class MainActivity extends AppCompatActivity {
         });
 
         emptyState = findViewById(R.id.txt_empty_state);
+        emptyState.setText(R.string.loading_matches);
+        emptyState.setVisibility(View.VISIBLE);
 
         RecyclerView recyclerView = findViewById(R.id.recycler_matches);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
@@ -71,6 +76,29 @@ public class MainActivity extends AppCompatActivity {
             intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
             startActivity(intent);
         });
+
+        loadMatches();
+    }
+
+    private void loadMatches() {
+        FixtureRepository.loadUpcomingMatches(new FixtureRepository.Callback() {
+            @Override
+            public void onSuccess(List<Match> matches) {
+                allMatches = matches;
+                List<RadarRow> rows = buildRows(selectedTier);
+                adapter.submitRows(rows);
+                if (rows.isEmpty()) {
+                    emptyState.setText(R.string.no_upcoming_matches);
+                }
+                emptyState.setVisibility(rows.isEmpty() ? View.VISIBLE : View.GONE);
+            }
+
+            @Override
+            public void onFailure(Exception error) {
+                emptyState.setText(R.string.load_matches_error);
+                emptyState.setVisibility(View.VISIBLE);
+            }
+        });
     }
 
     private void openMatchDetail(Match match) {
@@ -84,6 +112,9 @@ public class MainActivity extends AppCompatActivity {
         updateChipStyles();
         List<RadarRow> rows = buildRows(selectedTier);
         adapter.submitRows(rows);
+        if (rows.isEmpty()) {
+            emptyState.setText(allMatches.isEmpty() ? R.string.no_upcoming_matches : R.string.empty_filter_state);
+        }
         emptyState.setVisibility(rows.isEmpty() ? View.VISIBLE : View.GONE);
     }
 
@@ -108,7 +139,7 @@ public class MainActivity extends AppCompatActivity {
         List<RadarRow> rows = new ArrayList<>();
         String currentDate = null;
 
-        for (Match match : SampleMatches.all()) {
+        for (Match match : allMatches) {
             if (filter != null && match.tier != filter) {
                 continue;
             }
