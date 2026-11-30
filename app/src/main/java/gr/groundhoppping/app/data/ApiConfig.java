@@ -1,14 +1,19 @@
 package gr.groundhoppping.app.data;
 
+import gr.groundhoppping.app.BuildConfig;
+
 /** WordPress REST API endpoint for the user's groundhopping.gr install. */
 public final class ApiConfig {
 
     /**
-     * Only reachable on the same LAN as the WordPress install (it's a .local / mDNS hostname).
-     * The app must be run on a device on that network — it will not resolve over mobile data
-     * or from an emulator outside the LAN.
+     * Defaults to the site's .local (mDNS) hostname, set via BuildConfig.API_BASE_URL (which
+     * reads API_BASE_URL from local.properties, falling back to http://groundhopping.local).
+     * .local resolution on Android has real gaps — it's excluded over VPN or mobile data,
+     * wasn't backported to Android 10/11, and doesn't work from an emulator's virtual network
+     * at all — so if the app can't reach the site, override API_BASE_URL in local.properties
+     * with the WordPress host's actual LAN IP instead.
      */
-    public static final String BASE_URL = "http://groundhopping.local";
+    public static final String BASE_URL = BuildConfig.API_BASE_URL;
 
     private ApiConfig() {
     }
