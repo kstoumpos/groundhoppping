@@ -26,7 +26,7 @@
     <string name="vs">vs</string>
     <string name="home_subtitle">Athens Match Radar</string>
     <string name="home_title">This week</string>
-    <string name="home_date_range">Sat 28 Nov – Sun 29 Nov</string>
+    <string name="home_date_range">This week</string>
     <string name="filter_all">All</string>
     <string name="filter_pro">Pro</string>
     <string name="filter_amateur">Amateur</string>
@@ -107,4 +107,9 @@
     <string name="guide_bag_checks_desc">Arrive early on derby days, especially for Pro fixtures.</string>
     <string name="guide_stewards_title">Trust the stewards</string>
     <string name="guide_stewards_desc">They\'re there for everyone\'s safety. Follow their instructions.</string>
+
+    <plurals name="home_match_count">
+        <item quantity="one">%d match</item>
+        <item quantity="other">%d matches</item>
+    </plurals>
 </resources>

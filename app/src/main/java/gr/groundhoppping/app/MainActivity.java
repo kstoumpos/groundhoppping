@@ -34,6 +34,7 @@ public class MainActivity extends AppCompatActivity {
     private TextView chipAmateur;
     private TextView chipWomens;
     private TextView emptyState;
+    private TextView matchCount;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -45,6 +46,8 @@ public class MainActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+
+        matchCount = findViewById(R.id.txt_match_count);
 
         emptyState = findViewById(R.id.txt_empty_state);
         emptyState.setText(R.string.loading_matches);
@@ -85,6 +88,8 @@ public class MainActivity extends AppCompatActivity {
             @Override
             public void onSuccess(List<Match> matches) {
                 allMatches = matches;
+                matchCount.setText(getResources().getQuantityString(
+                        R.plurals.home_match_count, matches.size(), matches.size()));
                 List<RadarRow> rows = buildRows(selectedTier);
                 adapter.submitRows(rows);
                 if (rows.isEmpty()) {
