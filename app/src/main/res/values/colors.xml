@@ -16,11 +16,17 @@
 
     <color name="brand_orange">#FFD9692B</color>
     <color name="brand_orange_tint">#24D9692B</color>
+    <!-- Lightened for normal-weight text directly on navy backgrounds: brand_orange itself
+         only reaches ~4.23:1 there, just under the WCAG AA 4.5:1 minimum. -->
+    <color name="brand_orange_on_dark">#FFE07D45</color>
+    <!-- Darkened for text on light/white backgrounds, for the same reason. -->
+    <color name="brand_orange_dark">#FFB5500E</color>
     <color name="brand_green">#FF6FCB8F</color>
     <color name="brand_green_dark">#FF2F7A4D</color>
     <color name="brand_green_tint">#246FCB8F</color>
     <color name="brand_gold">#FFE3B23C</color>
     <color name="brand_gold_tint">#24E3B23C</color>
+    <color name="brand_gold_dark">#FF8A6A0A</color>
 
     <color name="nav_inactive">#FF6E7A8A</color>
 </resources>
