@@ -2,7 +2,6 @@ package gr.groundhoppping.app;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
@@ -37,10 +36,16 @@ public class MainActivity extends AppCompatActivity {
             startActivity(intent);
         }));
 
-        findViewById(R.id.nav_map).setOnClickListener(v ->
-                startActivity(new Intent(MainActivity.this, MapActivity.class)));
-        findViewById(R.id.nav_guide).setOnClickListener(v ->
-                Toast.makeText(this, R.string.toast_coming_soon, Toast.LENGTH_SHORT).show());
+        findViewById(R.id.nav_map).setOnClickListener(v -> {
+            Intent intent = new Intent(MainActivity.this, MapActivity.class);
+            intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
+            startActivity(intent);
+        });
+        findViewById(R.id.nav_guide).setOnClickListener(v -> {
+            Intent intent = new Intent(MainActivity.this, GuideActivity.class);
+            intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
+            startActivity(intent);
+        });
     }
 
     private List<RadarRow> buildRows() {

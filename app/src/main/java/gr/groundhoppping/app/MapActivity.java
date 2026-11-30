@@ -34,9 +34,16 @@ public class MapActivity extends AppCompatActivity {
         findViewById(R.id.btn_locate).setOnClickListener(v ->
                 Toast.makeText(this, R.string.toast_coming_soon, Toast.LENGTH_SHORT).show());
 
-        findViewById(R.id.nav_radar).setOnClickListener(v -> finish());
-        findViewById(R.id.nav_guide).setOnClickListener(v ->
-                Toast.makeText(this, R.string.toast_coming_soon, Toast.LENGTH_SHORT).show());
+        findViewById(R.id.nav_radar).setOnClickListener(v -> {
+            Intent intent = new Intent(this, MainActivity.class);
+            intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
+            startActivity(intent);
+        });
+        findViewById(R.id.nav_guide).setOnClickListener(v -> {
+            Intent intent = new Intent(this, GuideActivity.class);
+            intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
+            startActivity(intent);
+        });
     }
 
     private void bindPin(int pinId, int labelId, Match match) {

@@ -57,4 +57,48 @@
     <string name="cd_locate">Center map on my location</string>
     <string name="pin_label_format">%1$s · %2$s</string>
     <string name="vs_teams_format">%1$s vs %2$s</string>
+
+    <!-- Guide -->
+    <string name="guide_title">Survival Guide</string>
+    <string name="guide_subtitle">Athens football, explained</string>
+
+    <string name="guide_section_fan_culture">Fan culture</string>
+    <string name="guide_pick_end_title">Pick your end</string>
+    <string name="guide_pick_end_desc">Home ends are for home fans. As a neutral, sit in the central or family stands.</string>
+    <string name="guide_rivalries_title">Chants &amp; rivalries</string>
+    <string name="guide_rivalries_desc">Derbies carry real history. Follow the room\'s lead rather than joining in blind.</string>
+    <string name="guide_no_politics_title">No politics, no pyro</string>
+    <string name="guide_no_politics_desc">Most clubs ban political symbols and flares inside the ground, and enforce it.</string>
+
+    <string name="guide_section_getting_around">Getting around Athens</string>
+    <string name="guide_metro_title">Metro</string>
+    <string name="guide_metro_desc">Three lines cover most of Attica. Check the last-train time before a late kickoff.</string>
+    <string name="guide_buses_title">Buses &amp; trolleys</string>
+    <string name="guide_buses_desc">Slower than the metro, but they reach grounds the metro doesn\'t.</string>
+    <string name="guide_taxis_title">Taxis &amp; ride apps</string>
+    <string name="guide_taxis_desc">Reliable around the centre. Agree a price upfront for longer trips out of town.</string>
+
+    <string name="guide_section_tiers">Know the tiers</string>
+    <string name="guide_tier_pro_title">Pro · Super League</string>
+    <string name="guide_tier_pro_desc">The top flight. Biggest crowds, tightest security, highest ticket demand.</string>
+    <string name="guide_tier_amateur_title">Amateur</string>
+    <string name="guide_tier_amateur_desc">Local and regional leagues. Small grounds, easy access, big atmosphere.</string>
+    <string name="guide_tier_womens_title">Women\'s</string>
+    <string name="guide_tier_womens_desc">Women\'s football at every level. Growing fast, and easy to get close to the pitch.</string>
+
+    <string name="guide_section_derbies">The big derbies</string>
+    <string name="guide_derby_1_title">AEK vs Panathinaikos</string>
+    <string name="guide_derby_1_desc">One of the fiercest city derbies in Athens.</string>
+    <string name="guide_derby_2_title">Olympiacos vs Panathinaikos</string>
+    <string name="guide_derby_2_desc">Known as the “derby of the eternal enemies” — Greece\'s biggest rivalry.</string>
+    <string name="guide_derby_3_title">Olympiacos vs AEK</string>
+    <string name="guide_derby_3_desc">A Piraeus–Athens rivalry with its own long history.</string>
+
+    <string name="guide_section_safety">Safety basics</string>
+    <string name="guide_emergency_title">Emergency number</string>
+    <string name="guide_emergency_desc">112 works anywhere in Greece and across the EU.</string>
+    <string name="guide_bag_checks_title">Bag checks are normal</string>
+    <string name="guide_bag_checks_desc">Arrive early on derby days, especially for Pro fixtures.</string>
+    <string name="guide_stewards_title">Trust the stewards</string>
+    <string name="guide_stewards_desc">They\'re there for everyone\'s safety. Follow their instructions.</string>
 </resources>
