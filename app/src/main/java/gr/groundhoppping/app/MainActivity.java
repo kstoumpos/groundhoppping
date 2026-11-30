@@ -146,7 +146,7 @@ public class MainActivity extends AppCompatActivity {
         styleChip(chipAll, selectedTier == null, R.drawable.bg_chip_active,
                 R.drawable.bg_chip_outline_cream, R.color.navy_ink, R.color.cream_dim);
         styleChip(chipPro, selectedTier == Match.Tier.PRO, R.drawable.bg_chip_filled_orange,
-                R.drawable.bg_chip_outline_orange, R.color.navy_ink, R.color.brand_orange);
+                R.drawable.bg_chip_outline_orange, R.color.black, R.color.brand_orange_on_dark);
         styleChip(chipAmateur, selectedTier == Match.Tier.AMATEUR, R.drawable.bg_chip_filled_green,
                 R.drawable.bg_chip_outline_green, R.color.navy_ink, R.color.brand_green);
         styleChip(chipWomens, selectedTier == Match.Tier.WOMENS, R.drawable.bg_chip_filled_gold,

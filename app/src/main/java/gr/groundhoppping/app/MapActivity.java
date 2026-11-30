@@ -203,11 +203,11 @@ public class MapActivity extends AppCompatActivity implements OnMapReadyCallback
         styleChip(chipAll, selectedTier == null, R.drawable.bg_chip_dark,
                 R.drawable.bg_chip_white, R.color.cream, R.color.navy_ink);
         styleChip(chipPro, selectedTier == Match.Tier.PRO, R.drawable.bg_chip_filled_orange,
-                R.drawable.bg_chip_white, R.color.cream, R.color.brand_orange);
+                R.drawable.bg_chip_white, R.color.black, R.color.brand_orange_dark);
         styleChip(chipAmateur, selectedTier == Match.Tier.AMATEUR, R.drawable.bg_chip_filled_green,
-                R.drawable.bg_chip_white, R.color.cream, R.color.brand_green);
+                R.drawable.bg_chip_white, R.color.navy_ink, R.color.brand_green_dark);
         styleChip(chipWomens, selectedTier == Match.Tier.WOMENS, R.drawable.bg_chip_filled_gold,
-                R.drawable.bg_chip_white, R.color.cream, R.color.brand_gold);
+                R.drawable.bg_chip_white, R.color.navy_ink, R.color.brand_gold_dark);
     }
 
     private void styleChip(TextView chip, boolean active, int activeBg, int inactiveBg,

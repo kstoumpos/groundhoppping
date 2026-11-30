@@ -131,7 +131,7 @@
             <LinearLayout style="@style/GuideTip" android:layout_marginTop="14dp">
                 <View android:layout_width="8dp" android:layout_height="8dp" android:layout_marginTop="5dp" android:background="@drawable/bg_icon_circle" android:backgroundTint="@color/brand_orange" />
                 <LinearLayout style="@style/GuideTipTextColumn">
-                    <TextView style="@style/GuideTipTitle" android:textAllCaps="true" android:textColor="@color/brand_orange" android:text="@string/guide_tier_pro_title" />
+                    <TextView style="@style/GuideTipTitle" android:textAllCaps="true" android:textColor="@color/brand_orange_on_dark" android:text="@string/guide_tier_pro_title" />
                     <TextView style="@style/GuideTipDescription" android:text="@string/guide_tier_pro_desc" />
                 </LinearLayout>
             </LinearLayout>
