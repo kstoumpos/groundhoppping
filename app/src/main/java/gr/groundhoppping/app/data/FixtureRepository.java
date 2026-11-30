@@ -130,7 +130,9 @@ public final class FixtureRepository {
                     transitNote,
                     null,
                     ground != null ? ground.lat : null,
-                    ground != null ? ground.lng : null));
+                    ground != null ? ground.lng : null,
+                    nonEmpty(fixture.doorPrice) ? htmlUnescape(fixture.doorPrice) : null,
+                    nonEmpty(fixture.vibeNote) ? htmlUnescape(fixture.vibeNote) : null));
         }
         return matches;
     }
@@ -166,6 +168,8 @@ public final class FixtureRepository {
             record.groundId = meta.optInt("ag_ground_id", 0);
             record.status = meta.optString("ag_status", "");
             record.transitNote = meta.optString("ag_transit_note", "");
+            record.doorPrice = meta.optString("ag_door_price", "");
+            record.vibeNote = meta.optString("ag_vibe_note", "");
             record.homeTeamNameLegacy = meta.optString("home_team_name", "");
             record.awayTeamNameLegacy = meta.optString("away_team_name", "");
             record.groundNameLegacy = meta.optString("ground_name", "");
@@ -330,6 +334,8 @@ public final class FixtureRepository {
         int groundId;
         String status;
         String transitNote;
+        String doorPrice;
+        String vibeNote;
         String homeTeamNameLegacy;
         String awayTeamNameLegacy;
         String groundNameLegacy;

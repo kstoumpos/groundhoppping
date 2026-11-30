@@ -5,7 +5,7 @@ import java.io.Serializable;
 import androidx.annotation.ColorRes;
 import androidx.annotation.Nullable;
 
-/** A single fixture shown on the Match Radar. Sample data until a real backend exists. */
+/** A single fixture shown on the Match Radar, Map and Match Detail screens. */
 public class Match implements Serializable {
 
     public enum Tier implements Serializable {
@@ -37,15 +37,28 @@ public class Match implements Serializable {
     public final Double lat;
     @Nullable
     public final Double lng;
+    @Nullable
+    public final String doorPrice;
+    @Nullable
+    public final String vibeNote;
 
     public Match(Tier tier, String date, String time, String homeTeam, String awayTeam, String venue,
                  String area, String transitNote, @Nullable String derbyWarning) {
-        this(tier, date, time, homeTeam, awayTeam, venue, area, transitNote, derbyWarning, null, null);
+        this(tier, date, time, homeTeam, awayTeam, venue, area, transitNote, derbyWarning,
+                null, null, null, null);
     }
 
     public Match(Tier tier, String date, String time, String homeTeam, String awayTeam, String venue,
                  String area, String transitNote, @Nullable String derbyWarning,
                  @Nullable Double lat, @Nullable Double lng) {
+        this(tier, date, time, homeTeam, awayTeam, venue, area, transitNote, derbyWarning,
+                lat, lng, null, null);
+    }
+
+    public Match(Tier tier, String date, String time, String homeTeam, String awayTeam, String venue,
+                 String area, String transitNote, @Nullable String derbyWarning,
+                 @Nullable Double lat, @Nullable Double lng,
+                 @Nullable String doorPrice, @Nullable String vibeNote) {
         this.tier = tier;
         this.date = date;
         this.time = time;
@@ -57,5 +70,7 @@ public class Match implements Serializable {
         this.derbyWarning = derbyWarning;
         this.lat = lat;
         this.lng = lng;
+        this.doorPrice = doorPrice;
+        this.vibeNote = vibeNote;
     }
 }
