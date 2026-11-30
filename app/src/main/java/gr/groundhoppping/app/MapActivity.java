@@ -32,6 +32,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import gr.groundhoppping.app.data.ApiConfig;
 import gr.groundhoppping.app.data.FixtureRepository;
 
 /** A real Google Map of upcoming fixtures, pinned at their actual ground coordinates. */
@@ -133,9 +134,14 @@ public class MapActivity extends AppCompatActivity implements OnMapReadyCallback
 
             @Override
             public void onFailure(Exception error) {
-                Toast.makeText(MapActivity.this, R.string.load_matches_error, Toast.LENGTH_LONG).show();
+                Toast.makeText(MapActivity.this, describeLoadError(error), Toast.LENGTH_LONG).show();
             }
         });
+    }
+
+    private String describeLoadError(Exception error) {
+        String cause = error.getMessage() != null ? error.getMessage() : error.getClass().getSimpleName();
+        return getString(R.string.load_matches_error_format, ApiConfig.BASE_URL, cause);
     }
 
     private void renderMarkers() {

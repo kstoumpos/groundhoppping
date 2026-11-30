@@ -21,6 +21,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
+import gr.groundhoppping.app.data.ApiConfig;
 import gr.groundhoppping.app.data.FixtureRepository;
 
 /** Home screen: the weekly Match Radar feed, loaded live from the groundhopping.gr WordPress site. */
@@ -115,14 +116,20 @@ public class MainActivity extends AppCompatActivity {
             @Override
             public void onFailure(Exception error) {
                 swipeRefresh.setRefreshing(false);
+                String message = describeLoadError(error);
                 if (allMatches.isEmpty()) {
-                    emptyState.setText(R.string.load_matches_error);
+                    emptyState.setText(message);
                     emptyState.setVisibility(View.VISIBLE);
                 } else {
-                    Toast.makeText(MainActivity.this, R.string.load_matches_error, Toast.LENGTH_LONG).show();
+                    Toast.makeText(MainActivity.this, message, Toast.LENGTH_LONG).show();
                 }
             }
         });
+    }
+
+    private String describeLoadError(Exception error) {
+        String cause = error.getMessage() != null ? error.getMessage() : error.getClass().getSimpleName();
+        return getString(R.string.load_matches_error_format, ApiConfig.BASE_URL, cause);
     }
 
     private void openMatchDetail(Match match) {
