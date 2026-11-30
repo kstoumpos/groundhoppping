@@ -1,13 +1,20 @@
 package gr.groundhoppping.app;
 
 import android.os.Bundle;
+import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 
+import java.util.ArrayList;
+import java.util.List;
+
+/** Home screen: the weekly Match Radar feed. Sample fixtures until a real backend exists. */
 public class MainActivity extends AppCompatActivity {
 
     @Override
@@ -20,5 +27,41 @@ public class MainActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+
+        RecyclerView recyclerView = findViewById(R.id.recycler_matches);
+        recyclerView.setLayoutManager(new LinearLayoutManager(this));
+        recyclerView.setAdapter(new RadarAdapter(buildRows(), match ->
+                Toast.makeText(this, R.string.toast_coming_soon, Toast.LENGTH_SHORT).show()));
+
+        findViewById(R.id.nav_map).setOnClickListener(v ->
+                Toast.makeText(this, R.string.toast_coming_soon, Toast.LENGTH_SHORT).show());
+        findViewById(R.id.nav_guide).setOnClickListener(v ->
+                Toast.makeText(this, R.string.toast_coming_soon, Toast.LENGTH_SHORT).show());
+    }
+
+    private List<RadarRow> buildRows() {
+        List<RadarRow> rows = new ArrayList<>();
+
+        rows.add(RadarRow.header("SATURDAY · 28 NOV"));
+        rows.add(RadarRow.match(new Match(
+                Match.Tier.PRO, "18:00", "AEK", "Panathinaikos",
+                "Agia Sophia Stadium · Nea Filadelfeia", "Metro: Perissos · 10 min walk",
+                "Derby — arrive 90 min early")));
+        rows.add(RadarRow.match(new Match(
+                Match.Tier.AMATEUR, "15:00", "Ilioupoli FC", "Egaleo FC",
+                "Ilioupoli Municipal Ground", "Free street parking nearby", null)));
+        rows.add(RadarRow.match(new Match(
+                Match.Tier.WOMENS, "17:00", "Peristeri WFC", "AO Glyfada",
+                "Peristeri Stadium", "Bus 051 · stop at main gate", null)));
+
+        rows.add(RadarRow.header("SUNDAY · 29 NOV"));
+        rows.add(RadarRow.match(new Match(
+                Match.Tier.PRO, "19:30", "Olympiacos", "OFI",
+                "Georgios Karaiskakis Stadium · Piraeus", "Metro: Piraeus · 15 min walk", null)));
+        rows.add(RadarRow.match(new Match(
+                Match.Tier.AMATEUR, "11:00", "Chalandri AO", "Nea Ionia AO",
+                "Chalandri Municipal Ground", "12 min walk from Nomismatokopio stn.", null)));
+
+        return rows;
     }
 }

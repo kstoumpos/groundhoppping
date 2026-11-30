@@ -21,4 +21,18 @@
 
     <string name="onboarding3_headline">By fans. For fans.</string>
     <string name="onboarding3_description">Groundhopping champions amateur and grassroots football across Athens — made for the community that shows up every weekend.</string>
+
+    <!-- Home / Match Radar -->
+    <string name="vs">vs</string>
+    <string name="home_subtitle">Athens Match Radar</string>
+    <string name="home_title">This week</string>
+    <string name="home_date_range">Sat 28 Nov – Sun 29 Nov</string>
+    <string name="filter_all">All</string>
+    <string name="filter_pro">Pro</string>
+    <string name="filter_amateur">Amateur</string>
+    <string name="filter_womens">Women\'s</string>
+    <string name="nav_radar">Radar</string>
+    <string name="nav_map">Map</string>
+    <string name="nav_guide">Guide</string>
+    <string name="toast_coming_soon">Coming soon</string>
 </resources>
