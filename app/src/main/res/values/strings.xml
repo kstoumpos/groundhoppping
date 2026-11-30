@@ -1,3 +1,24 @@
 <resources>
-    <string name="app_name">groundhoppping</string>
+    <string name="app_name">Groundhopping</string>
+
+    <!-- Splash -->
+    <string name="splash_wordmark">GROUNDHOPPING</string>
+    <string name="splash_tagline">Your Athens match survival guide</string>
+    <string name="splash_continue_label">Tap to continue</string>
+    <string name="splash_continue_cd">Continue</string>
+    <string name="logo_cd">Groundhopping Athens badge logo</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_skip">Skip</string>
+    <string name="onboarding_next">Next</string>
+    <string name="onboarding_get_started">Get started</string>
+
+    <string name="onboarding1_headline">Every match. One radar.</string>
+    <string name="onboarding1_description">Pro, amateur and women\'s football across Athens — all in one weekly feed.</string>
+
+    <string name="onboarding2_headline">Know before you go.</string>
+    <string name="onboarding2_description">Transit directions, stand etiquette and derby warnings for every fixture.</string>
+
+    <string name="onboarding3_headline">By fans. For fans.</string>
+    <string name="onboarding3_description">Groundhopping champions amateur and grassroots football across Athens — made for the community that shows up every weekend.</string>
 </resources>
