@@ -128,7 +128,9 @@ public final class FixtureRepository {
                     venue,
                     area,
                     transitNote,
-                    null));
+                    null,
+                    ground != null ? ground.lat : null,
+                    ground != null ? ground.lng : null));
         }
         return matches;
     }
@@ -243,6 +245,13 @@ public final class FixtureRepository {
                 GroundInfo ground = new GroundInfo();
                 ground.displayName = nonEmpty(nameEn) ? nameEn : htmlUnescape(optTitle(obj));
                 ground.area = nonEmpty(address) ? address.split(",")[0].trim() : ground.displayName;
+                ground.lat = optMetaDouble(obj, "ag_lat");
+                ground.lng = optMetaDouble(obj, "ag_lng");
+                // 0,0 is the unset default for these meta fields, not a real Athens location.
+                if (ground.lat != null && ground.lng != null && ground.lat == 0 && ground.lng == 0) {
+                    ground.lat = null;
+                    ground.lng = null;
+                }
                 result.put(id, ground);
             }
         }
@@ -257,6 +266,15 @@ public final class FixtureRepository {
     private static String optMetaString(JSONObject obj, String key) {
         JSONObject meta = obj.optJSONObject("meta");
         return meta != null ? meta.optString(key, "") : "";
+    }
+
+    @androidx.annotation.Nullable
+    private static Double optMetaDouble(JSONObject obj, String key) {
+        JSONObject meta = obj.optJSONObject("meta");
+        if (meta == null || !meta.has(key)) {
+            return null;
+        }
+        return meta.optDouble(key, 0);
     }
 
     private static List<List<Integer>> chunk(Set<Integer> ids, int size) {
@@ -324,5 +342,7 @@ public final class FixtureRepository {
     private static final class GroundInfo {
         String displayName;
         String area;
+        Double lat;
+        Double lng;
     }
 }

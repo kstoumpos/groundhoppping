@@ -1,6 +1,9 @@
 package gr.groundhoppping.app;
 
 import android.content.Intent;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -8,21 +11,43 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.annotation.ColorRes;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 
-import java.util.LinkedHashMap;
+import com.google.android.gms.maps.CameraUpdateFactory;
+import com.google.android.gms.maps.GoogleMap;
+import com.google.android.gms.maps.OnMapReadyCallback;
+import com.google.android.gms.maps.SupportMapFragment;
+import com.google.android.gms.maps.model.BitmapDescriptor;
+import com.google.android.gms.maps.model.BitmapDescriptorFactory;
+import com.google.android.gms.maps.model.LatLng;
+import com.google.android.gms.maps.model.LatLngBounds;
+import com.google.android.gms.maps.model.Marker;
+import com.google.android.gms.maps.model.MarkerOptions;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
-/** A stylised map of this week's fixtures. No live map tiles yet, so pins sit on a static
- *  illustrated basemap at fixed positions rather than real coordinates. */
-public class MapActivity extends AppCompatActivity {
+import gr.groundhoppping.app.data.FixtureRepository;
+
+/** A real Google Map of upcoming fixtures, pinned at their actual ground coordinates. */
+public class MapActivity extends AppCompatActivity implements OnMapReadyCallback {
+
+    // Roughly central Athens — the camera's starting point before real pins load.
+    private static final LatLng ATHENS_CENTER = new LatLng(37.9838, 23.7275);
 
     @Nullable
     private Match.Tier selectedTier = null;
 
-    private final Map<Integer, Match> pinsByViewId = new LinkedHashMap<>();
+    private List<Match> allMatches = new ArrayList<>();
+    private final Map<Marker, Match> matchesByMarker = new HashMap<>();
+    @Nullable
+    private GoogleMap googleMap;
+
     private TextView chipAll;
     private TextView chipPro;
     private TextView chipAmateur;
@@ -33,11 +58,11 @@ public class MapActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_map);
 
-        bindPin(R.id.pin_1, R.id.pin_1_label, SampleMatches.AEK_PANATHINAIKOS);
-        bindPin(R.id.pin_2, R.id.pin_2_label, SampleMatches.ILIOUPOLI_EGALEO);
-        bindPin(R.id.pin_3, R.id.pin_3_label, SampleMatches.PERISTERI_GLYFADA);
-        bindPin(R.id.pin_4, R.id.pin_4_label, SampleMatches.OLYMPIACOS_OFI);
-        bindPin(R.id.pin_5, R.id.pin_5_label, SampleMatches.CHALANDRI_NEA_IONIA);
+        SupportMapFragment mapFragment = (SupportMapFragment)
+                getSupportFragmentManager().findFragmentById(R.id.map_fragment);
+        if (mapFragment != null) {
+            mapFragment.getMapAsync(this);
+        }
 
         chipAll = findViewById(R.id.map_chip_all);
         chipPro = findViewById(R.id.map_chip_pro);
@@ -48,11 +73,20 @@ public class MapActivity extends AppCompatActivity {
         chipPro.setOnClickListener(v -> applyFilter(Match.Tier.PRO));
         chipAmateur.setOnClickListener(v -> applyFilter(Match.Tier.AMATEUR));
         chipWomens.setOnClickListener(v -> applyFilter(Match.Tier.WOMENS));
-
-        applyFilter(null);
+        updateChipStyles();
 
         findViewById(R.id.btn_locate).setOnClickListener(v ->
                 Toast.makeText(this, R.string.toast_coming_soon, Toast.LENGTH_SHORT).show());
+        findViewById(R.id.btn_zoom_in).setOnClickListener(v -> {
+            if (googleMap != null) {
+                googleMap.animateCamera(CameraUpdateFactory.zoomIn());
+            }
+        });
+        findViewById(R.id.btn_zoom_out).setOnClickListener(v -> {
+            if (googleMap != null) {
+                googleMap.animateCamera(CameraUpdateFactory.zoomOut());
+            }
+        });
 
         findViewById(R.id.nav_radar).setOnClickListener(v -> {
             Intent intent = new Intent(this, MainActivity.class);
@@ -64,24 +98,98 @@ public class MapActivity extends AppCompatActivity {
             intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
             startActivity(intent);
         });
+
+        loadMatches();
     }
 
-    private void bindPin(int pinId, int labelId, Match match) {
-        TextView label = findViewById(labelId);
-        label.setText(getString(R.string.pin_label_format, match.area, match.time));
-        findViewById(pinId).setOnClickListener(v -> openDetail(match));
-        pinsByViewId.put(pinId, match);
+    @Override
+    public void onMapReady(GoogleMap map) {
+        googleMap = map;
+        map.getUiSettings().setZoomControlsEnabled(false);
+        map.moveCamera(CameraUpdateFactory.newLatLngZoom(ATHENS_CENTER, 11f));
+        map.setOnInfoWindowClickListener(marker -> {
+            Match match = matchesByMarker.get(marker);
+            if (match != null) {
+                openDetail(match);
+            }
+        });
+        renderMarkers();
+    }
+
+    private void loadMatches() {
+        FixtureRepository.loadUpcomingMatches(new FixtureRepository.Callback() {
+            @Override
+            public void onSuccess(List<Match> matches) {
+                allMatches = matches;
+                renderMarkers();
+                populateNearbyStrip();
+            }
+
+            @Override
+            public void onFailure(Exception error) {
+                Toast.makeText(MapActivity.this, R.string.load_matches_error, Toast.LENGTH_LONG).show();
+            }
+        });
+    }
+
+    private void renderMarkers() {
+        if (googleMap == null) {
+            return;
+        }
+        googleMap.clear();
+        matchesByMarker.clear();
+
+        List<LatLng> positions = new ArrayList<>();
+        for (Match match : allMatches) {
+            if (selectedTier != null && match.tier != selectedTier) {
+                continue;
+            }
+            if (match.lat == null || match.lng == null) {
+                continue;
+            }
+            LatLng position = new LatLng(match.lat, match.lng);
+            Marker marker = googleMap.addMarker(new MarkerOptions()
+                    .position(position)
+                    .title(getString(R.string.vs_teams_format, match.homeTeam, match.awayTeam))
+                    .snippet(getString(R.string.pin_label_format, match.area, match.time))
+                    .icon(pinIcon(match.tier.colorRes)));
+            if (marker != null) {
+                matchesByMarker.put(marker, match);
+            }
+            positions.add(position);
+        }
+
+        if (positions.size() == 1) {
+            googleMap.animateCamera(CameraUpdateFactory.newLatLngZoom(positions.get(0), 14f));
+        } else if (positions.size() > 1) {
+            LatLngBounds.Builder bounds = new LatLngBounds.Builder();
+            for (LatLng position : positions) {
+                bounds.include(position);
+            }
+            googleMap.animateCamera(CameraUpdateFactory.newLatLngBounds(bounds.build(), 120));
+        }
+    }
+
+    private BitmapDescriptor pinIcon(@ColorRes int colorRes) {
+        Drawable drawable = ContextCompat.getDrawable(this, R.drawable.ic_map_pin);
+        if (drawable == null) {
+            return BitmapDescriptorFactory.defaultMarker();
+        }
+        drawable = drawable.mutate();
+        drawable.setTint(ContextCompat.getColor(this, colorRes));
+        int width = Math.max(drawable.getIntrinsicWidth(), 1);
+        int height = Math.max(drawable.getIntrinsicHeight(), 1);
+        Bitmap bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888);
+        Canvas canvas = new Canvas(bitmap);
+        drawable.setBounds(0, 0, width, height);
+        drawable.draw(canvas);
+        return BitmapDescriptorFactory.fromBitmap(bitmap);
     }
 
     private void applyFilter(@Nullable Match.Tier tier) {
         selectedTier = tier;
         updateChipStyles();
-
-        for (Map.Entry<Integer, Match> entry : pinsByViewId.entrySet()) {
-            boolean visible = selectedTier == null || entry.getValue().tier == selectedTier;
-            findViewById(entry.getKey()).setVisibility(visible ? View.VISIBLE : View.GONE);
-        }
-
+        renderMarkers();
         populateNearbyStrip();
     }
 
@@ -107,7 +215,7 @@ public class MapActivity extends AppCompatActivity {
         strip.removeAllViews();
 
         LayoutInflater inflater = LayoutInflater.from(this);
-        for (Match match : SampleMatches.all()) {
+        for (Match match : allMatches) {
             if (selectedTier != null && match.tier != selectedTier) {
                 continue;
             }

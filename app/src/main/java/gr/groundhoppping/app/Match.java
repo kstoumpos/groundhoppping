@@ -33,9 +33,19 @@ public class Match implements Serializable {
     public final String transitNote;
     @Nullable
     public final String derbyWarning;
+    @Nullable
+    public final Double lat;
+    @Nullable
+    public final Double lng;
 
     public Match(Tier tier, String date, String time, String homeTeam, String awayTeam, String venue,
                  String area, String transitNote, @Nullable String derbyWarning) {
+        this(tier, date, time, homeTeam, awayTeam, venue, area, transitNote, derbyWarning, null, null);
+    }
+
+    public Match(Tier tier, String date, String time, String homeTeam, String awayTeam, String venue,
+                 String area, String transitNote, @Nullable String derbyWarning,
+                 @Nullable Double lat, @Nullable Double lng) {
         this.tier = tier;
         this.date = date;
         this.time = time;
@@ -45,5 +55,7 @@ public class Match implements Serializable {
         this.area = area;
         this.transitNote = transitNote;
         this.derbyWarning = derbyWarning;
+        this.lat = lat;
+        this.lng = lng;
     }
 }

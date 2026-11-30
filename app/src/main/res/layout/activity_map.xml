@@ -15,224 +15,15 @@
         android:layout_weight="1"
         android:clipChildren="true">
 
-        <ImageView
+        <fragment
+            android:id="@+id/map_fragment"
+            android:name="com.google.android.gms.maps.SupportMapFragment"
             android:layout_width="0dp"
             android:layout_height="0dp"
-            android:scaleType="centerCrop"
-            android:src="@drawable/img_map_basemap"
-            android:contentDescription="@null"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent" />
-
-        <!-- You are here -->
-        <View
-            android:layout_width="80dp"
-            android:layout_height="80dp"
-            android:background="@drawable/bg_accuracy_ring"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.462"
-            app:layout_constraintVertical_bias="0.444" />
-
-        <View
-            android:layout_width="20dp"
-            android:layout_height="20dp"
-            android:background="@drawable/bg_my_location_dot"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.462"
-            app:layout_constraintVertical_bias="0.444" />
-
-        <!-- Pin 1: AEK vs Panathinaikos -->
-        <LinearLayout
-            android:id="@+id/pin_1"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:gravity="center_horizontal"
-            android:clickable="true"
-            android:focusable="true"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.662"
-            app:layout_constraintVertical_bias="0.160">
-
-            <TextView
-                android:id="@+id/pin_1_label"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:background="@drawable/bg_pin_label"
-                android:paddingHorizontal="8dp"
-                android:paddingVertical="4dp"
-                android:textSize="11sp"
-                android:textStyle="bold"
-                android:textColor="#FF1F2A37"
-                android:elevation="3dp"
-                tools:text="Nea Filadelfeia · 18:00" />
-
-            <ImageView
-                android:layout_width="22dp"
-                android:layout_height="27dp"
-                android:src="@drawable/ic_map_pin"
-                app:tint="@color/brand_orange"
-                android:contentDescription="@null" />
-        </LinearLayout>
-
-        <!-- Pin 2: Ilioupoli FC vs Egaleo FC -->
-        <LinearLayout
-            android:id="@+id/pin_2"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:gravity="center_horizontal"
-            android:clickable="true"
-            android:focusable="true"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.215"
-            app:layout_constraintVertical_bias="0.503">
-
-            <TextView
-                android:id="@+id/pin_2_label"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:background="@drawable/bg_pin_label"
-                android:paddingHorizontal="8dp"
-                android:paddingVertical="4dp"
-                android:textSize="11sp"
-                android:textStyle="bold"
-                android:textColor="#FF1F2A37"
-                android:elevation="3dp"
-                tools:text="Ilioupoli · 15:00" />
-
-            <ImageView
-                android:layout_width="20dp"
-                android:layout_height="24dp"
-                android:src="@drawable/ic_map_pin"
-                app:tint="@color/brand_green"
-                android:contentDescription="@null" />
-        </LinearLayout>
-
-        <!-- Pin 3: Peristeri WFC vs AO Glyfada -->
-        <LinearLayout
-            android:id="@+id/pin_3"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:gravity="center_horizontal"
-            android:clickable="true"
-            android:focusable="true"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.128"
-            app:layout_constraintVertical_bias="0.290">
-
-            <TextView
-                android:id="@+id/pin_3_label"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:background="@drawable/bg_pin_label"
-                android:paddingHorizontal="8dp"
-                android:paddingVertical="4dp"
-                android:textSize="11sp"
-                android:textStyle="bold"
-                android:textColor="#FF1F2A37"
-                android:elevation="3dp"
-                tools:text="Peristeri · 17:00" />
-
-            <ImageView
-                android:layout_width="20dp"
-                android:layout_height="24dp"
-                android:src="@drawable/ic_map_pin"
-                app:tint="@color/brand_gold"
-                android:contentDescription="@null" />
-        </LinearLayout>
-
-        <!-- Pin 4: Olympiacos vs OFI -->
-        <LinearLayout
-            android:id="@+id/pin_4"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:gravity="center_horizontal"
-            android:clickable="true"
-            android:focusable="true"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.236"
-            app:layout_constraintVertical_bias="0.837">
-
-            <TextView
-                android:id="@+id/pin_4_label"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:background="@drawable/bg_pin_label"
-                android:paddingHorizontal="8dp"
-                android:paddingVertical="4dp"
-                android:textSize="11sp"
-                android:textStyle="bold"
-                android:textColor="#FF1F2A37"
-                android:elevation="3dp"
-                tools:text="Piraeus · 19:30" />
-
-            <ImageView
-                android:layout_width="24dp"
-                android:layout_height="29dp"
-                android:src="@drawable/ic_map_pin"
-                app:tint="@color/brand_orange"
-                android:contentDescription="@null" />
-        </LinearLayout>
-
-        <!-- Pin 5: Chalandri AO vs Nea Ionia AO -->
-        <LinearLayout
-            android:id="@+id/pin_5"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:gravity="center_horizontal"
-            android:clickable="true"
-            android:focusable="true"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.744"
-            app:layout_constraintVertical_bias="0.592">
-
-            <TextView
-                android:id="@+id/pin_5_label"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:background="@drawable/bg_pin_label"
-                android:paddingHorizontal="8dp"
-                android:paddingVertical="4dp"
-                android:textSize="11sp"
-                android:textStyle="bold"
-                android:textColor="#FF1F2A37"
-                android:elevation="3dp"
-                tools:text="Chalandri · 11:00" />
-
-            <ImageView
-                android:layout_width="20dp"
-                android:layout_height="24dp"
-                android:src="@drawable/ic_map_pin"
-                app:tint="@color/brand_green"
-                android:contentDescription="@null" />
-        </LinearLayout>
 
         <!-- Search bar -->
         <LinearLayout
@@ -369,12 +160,15 @@
             android:layout_marginEnd="14dp">
 
             <TextView
+                android:id="@+id/btn_zoom_in"
                 android:layout_width="36dp"
                 android:layout_height="36dp"
                 android:gravity="center"
                 android:text="@string/zoom_in"
                 android:textSize="18sp"
-                android:textColor="#FF1F2A37" />
+                android:textColor="#FF1F2A37"
+                android:clickable="true"
+                android:focusable="true" />
 
             <View
                 android:layout_width="match_parent"
@@ -382,12 +176,15 @@
                 android:background="#FFE6E4DC" />
 
             <TextView
+                android:id="@+id/btn_zoom_out"
                 android:layout_width="36dp"
                 android:layout_height="36dp"
                 android:gravity="center"
                 android:text="@string/zoom_out"
                 android:textSize="18sp"
-                android:textColor="#FF1F2A37" />
+                android:textColor="#FF1F2A37"
+                android:clickable="true"
+                android:focusable="true" />
         </LinearLayout>
 
         <!-- Locate button -->
