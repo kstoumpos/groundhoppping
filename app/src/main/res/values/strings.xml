@@ -21,4 +21,32 @@
 
     <string name="onboarding3_headline">By fans. For fans.</string>
     <string name="onboarding3_description">Groundhopping champions amateur and grassroots football across Athens — made for the community that shows up every weekend.</string>
+
+    <!-- Home / Match Radar -->
+    <string name="vs">vs</string>
+    <string name="home_subtitle">Athens Match Radar</string>
+    <string name="home_title">This week</string>
+    <string name="home_date_range">Sat 28 Nov – Sun 29 Nov</string>
+    <string name="filter_all">All</string>
+    <string name="filter_pro">Pro</string>
+    <string name="filter_amateur">Amateur</string>
+    <string name="filter_womens">Women\'s</string>
+    <string name="nav_radar">Radar</string>
+    <string name="nav_map">Map</string>
+    <string name="nav_guide">Guide</string>
+    <string name="toast_coming_soon">Coming soon</string>
+
+    <!-- Match Detail -->
+    <string name="cd_back">Back</string>
+    <string name="cd_share">Share match</string>
+    <string name="section_getting_there">Getting there</string>
+    <string name="getting_there_tip">Public transport is recommended on match day — parking near most grounds is limited.</string>
+    <string name="section_how_to_behave">How to behave</string>
+    <string name="behave_tip_1">Sit in neutral or family stands unless you\'re with a specific group of fans.</string>
+    <string name="behave_tip_2">Pyro and flares are illegal inside the ground — expect bag checks.</string>
+    <string name="behave_tip_3">Dress for the weather — most grounds are at least partly uncovered.</string>
+    <string name="section_venue_info">Venue info</string>
+    <string name="map_preview">Map preview</string>
+    <string name="action_directions">Directions</string>
+    <string name="share_match_template">%1$s vs %2$s — %3$s, %4$s. Via Groundhopping.</string>
 </resources>
