@@ -37,6 +37,11 @@
             android:name=".MatchDetailActivity"
             android:exported="false"
             android:theme="@style/Theme.Groundhoppping" />
+
+        <activity
+            android:name=".MapActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Groundhoppping" />
     </application>
 
 </manifest>

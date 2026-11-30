@@ -38,7 +38,7 @@ public class MainActivity extends AppCompatActivity {
         }));
 
         findViewById(R.id.nav_map).setOnClickListener(v ->
-                Toast.makeText(this, R.string.toast_coming_soon, Toast.LENGTH_SHORT).show());
+                startActivity(new Intent(MainActivity.this, MapActivity.class)));
         findViewById(R.id.nav_guide).setOnClickListener(v ->
                 Toast.makeText(this, R.string.toast_coming_soon, Toast.LENGTH_SHORT).show());
     }
@@ -47,24 +47,13 @@ public class MainActivity extends AppCompatActivity {
         List<RadarRow> rows = new ArrayList<>();
 
         rows.add(RadarRow.header("SATURDAY · 28 NOV"));
-        rows.add(RadarRow.match(new Match(
-                Match.Tier.PRO, "Saturday · 28 Nov", "18:00", "AEK", "Panathinaikos",
-                "Agia Sophia Stadium · Nea Filadelfeia", "Metro: Perissos · 10 min walk",
-                "Derby — arrive 90 min early")));
-        rows.add(RadarRow.match(new Match(
-                Match.Tier.AMATEUR, "Saturday · 28 Nov", "15:00", "Ilioupoli FC", "Egaleo FC",
-                "Ilioupoli Municipal Ground", "Free street parking nearby", null)));
-        rows.add(RadarRow.match(new Match(
-                Match.Tier.WOMENS, "Saturday · 28 Nov", "17:00", "Peristeri WFC", "AO Glyfada",
-                "Peristeri Stadium", "Bus 051 · stop at main gate", null)));
+        rows.add(RadarRow.match(SampleMatches.AEK_PANATHINAIKOS));
+        rows.add(RadarRow.match(SampleMatches.ILIOUPOLI_EGALEO));
+        rows.add(RadarRow.match(SampleMatches.PERISTERI_GLYFADA));
 
         rows.add(RadarRow.header("SUNDAY · 29 NOV"));
-        rows.add(RadarRow.match(new Match(
-                Match.Tier.PRO, "Sunday · 29 Nov", "19:30", "Olympiacos", "OFI",
-                "Georgios Karaiskakis Stadium · Piraeus", "Metro: Piraeus · 15 min walk", null)));
-        rows.add(RadarRow.match(new Match(
-                Match.Tier.AMATEUR, "Sunday · 29 Nov", "11:00", "Chalandri AO", "Nea Ionia AO",
-                "Chalandri Municipal Ground", "12 min walk from Nomismatokopio stn.", null)));
+        rows.add(RadarRow.match(SampleMatches.OLYMPIACOS_OFI));
+        rows.add(RadarRow.match(SampleMatches.CHALANDRI_NEA_IONIA));
 
         return rows;
     }

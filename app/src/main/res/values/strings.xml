@@ -49,4 +49,12 @@
     <string name="map_preview">Map preview</string>
     <string name="action_directions">Directions</string>
     <string name="share_match_template">%1$s vs %2$s — %3$s, %4$s. Via Groundhopping.</string>
+
+    <!-- Map -->
+    <string name="map_search_hint">Search Athens fixtures</string>
+    <string name="zoom_in">+</string>
+    <string name="zoom_out">–</string>
+    <string name="cd_locate">Center map on my location</string>
+    <string name="pin_label_format">%1$s · %2$s</string>
+    <string name="vs_teams_format">%1$s vs %2$s</string>
 </resources>
