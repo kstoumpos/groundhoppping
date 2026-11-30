@@ -38,7 +38,7 @@
     <string name="empty_filter_state">No matches for this filter this week.</string>
     <string name="loading_matches">Loading matches…</string>
     <string name="no_upcoming_matches">No upcoming matches found.</string>
-    <string name="load_matches_error">Couldn\'t reach groundhopping.local. Make sure this device is on the same network as the site, then pull to refresh.</string>
+    <string name="load_matches_error_format">Couldn\'t reach %1$s (%2$s). Make sure this device is on the same network as the site, then pull to refresh.</string>
     <string name="label_door_price">Door price</string>
     <string name="label_vibe">Match day vibe</string>
 
