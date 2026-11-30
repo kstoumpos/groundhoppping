@@ -4,6 +4,7 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
@@ -14,6 +15,7 @@ import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
+import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -35,6 +37,7 @@ public class MainActivity extends AppCompatActivity {
     private TextView chipWomens;
     private TextView emptyState;
     private TextView matchCount;
+    private SwipeRefreshLayout swipeRefresh;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -58,6 +61,10 @@ public class MainActivity extends AppCompatActivity {
         adapter = new RadarAdapter(buildRows(selectedTier), this::openMatchDetail);
         recyclerView.setAdapter(adapter);
 
+        swipeRefresh = findViewById(R.id.swipe_refresh);
+        swipeRefresh.setColorSchemeResources(R.color.brand_orange);
+        swipeRefresh.setOnRefreshListener(this::loadMatches);
+
         chipAll = findViewById(R.id.chip_all);
         chipPro = findViewById(R.id.chip_pro);
         chipAmateur = findViewById(R.id.chip_amateur);
@@ -79,7 +86,13 @@ public class MainActivity extends AppCompatActivity {
             intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
             startActivity(intent);
         });
+    }
 
+    @Override
+    protected void onResume() {
+        super.onResume();
+        // Reloads every time this screen becomes visible, not just on first create, so
+        // data doesn't go stale if the app sat backgrounded for a while.
         loadMatches();
     }
 
@@ -87,6 +100,7 @@ public class MainActivity extends AppCompatActivity {
         FixtureRepository.loadUpcomingMatches(new FixtureRepository.Callback() {
             @Override
             public void onSuccess(List<Match> matches) {
+                swipeRefresh.setRefreshing(false);
                 allMatches = matches;
                 matchCount.setText(getResources().getQuantityString(
                         R.plurals.home_match_count, matches.size(), matches.size()));
@@ -100,8 +114,13 @@ public class MainActivity extends AppCompatActivity {
 
             @Override
             public void onFailure(Exception error) {
-                emptyState.setText(R.string.load_matches_error);
-                emptyState.setVisibility(View.VISIBLE);
+                swipeRefresh.setRefreshing(false);
+                if (allMatches.isEmpty()) {
+                    emptyState.setText(R.string.load_matches_error);
+                    emptyState.setVisibility(View.VISIBLE);
+                } else {
+                    Toast.makeText(MainActivity.this, R.string.load_matches_error, Toast.LENGTH_LONG).show();
+                }
             }
         });
     }
