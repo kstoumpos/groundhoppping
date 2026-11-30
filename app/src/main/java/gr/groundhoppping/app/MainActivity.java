@@ -86,7 +86,13 @@ public class MainActivity extends AppCompatActivity {
             intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
             startActivity(intent);
         });
+    }
 
+    @Override
+    protected void onResume() {
+        super.onResume();
+        // Reloads every time this screen becomes visible, not just on first create, so
+        // data doesn't go stale if the app sat backgrounded for a while.
         loadMatches();
     }
 
