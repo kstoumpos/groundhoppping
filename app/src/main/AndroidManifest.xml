@@ -32,6 +32,11 @@
             android:exported="false"
             android:windowSoftInputMode="adjustResize"
             android:theme="@style/Theme.Groundhoppping" />
+
+        <activity
+            android:name=".MatchDetailActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Groundhoppping" />
     </application>
 
 </manifest>

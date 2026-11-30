@@ -1,5 +1,6 @@
 package gr.groundhoppping.app;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Toast;
 
@@ -30,8 +31,11 @@ public class MainActivity extends AppCompatActivity {
 
         RecyclerView recyclerView = findViewById(R.id.recycler_matches);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
-        recyclerView.setAdapter(new RadarAdapter(buildRows(), match ->
-                Toast.makeText(this, R.string.toast_coming_soon, Toast.LENGTH_SHORT).show()));
+        recyclerView.setAdapter(new RadarAdapter(buildRows(), match -> {
+            Intent intent = new Intent(MainActivity.this, MatchDetailActivity.class);
+            intent.putExtra(MatchDetailActivity.EXTRA_MATCH, match);
+            startActivity(intent);
+        }));
 
         findViewById(R.id.nav_map).setOnClickListener(v ->
                 Toast.makeText(this, R.string.toast_coming_soon, Toast.LENGTH_SHORT).show());
@@ -44,22 +48,22 @@ public class MainActivity extends AppCompatActivity {
 
         rows.add(RadarRow.header("SATURDAY · 28 NOV"));
         rows.add(RadarRow.match(new Match(
-                Match.Tier.PRO, "18:00", "AEK", "Panathinaikos",
+                Match.Tier.PRO, "Saturday · 28 Nov", "18:00", "AEK", "Panathinaikos",
                 "Agia Sophia Stadium · Nea Filadelfeia", "Metro: Perissos · 10 min walk",
                 "Derby — arrive 90 min early")));
         rows.add(RadarRow.match(new Match(
-                Match.Tier.AMATEUR, "15:00", "Ilioupoli FC", "Egaleo FC",
+                Match.Tier.AMATEUR, "Saturday · 28 Nov", "15:00", "Ilioupoli FC", "Egaleo FC",
                 "Ilioupoli Municipal Ground", "Free street parking nearby", null)));
         rows.add(RadarRow.match(new Match(
-                Match.Tier.WOMENS, "17:00", "Peristeri WFC", "AO Glyfada",
+                Match.Tier.WOMENS, "Saturday · 28 Nov", "17:00", "Peristeri WFC", "AO Glyfada",
                 "Peristeri Stadium", "Bus 051 · stop at main gate", null)));
 
         rows.add(RadarRow.header("SUNDAY · 29 NOV"));
         rows.add(RadarRow.match(new Match(
-                Match.Tier.PRO, "19:30", "Olympiacos", "OFI",
+                Match.Tier.PRO, "Sunday · 29 Nov", "19:30", "Olympiacos", "OFI",
                 "Georgios Karaiskakis Stadium · Piraeus", "Metro: Piraeus · 15 min walk", null)));
         rows.add(RadarRow.match(new Match(
-                Match.Tier.AMATEUR, "11:00", "Chalandri AO", "Nea Ionia AO",
+                Match.Tier.AMATEUR, "Sunday · 29 Nov", "11:00", "Chalandri AO", "Nea Ionia AO",
                 "Chalandri Municipal Ground", "12 min walk from Nomismatokopio stn.", null)));
 
         return rows;

@@ -1,19 +1,21 @@
 package gr.groundhoppping.app;
 
+import java.io.Serializable;
+
 import androidx.annotation.ColorRes;
 import androidx.annotation.Nullable;
 
 /** A single fixture shown on the Match Radar. Sample data until a real backend exists. */
-public class Match {
+public class Match implements Serializable {
 
-    public enum Tier {
+    public enum Tier implements Serializable {
         PRO("Pro · Super League", R.color.brand_orange),
         AMATEUR("Amateur", R.color.brand_green),
         WOMENS("Women's", R.color.brand_gold);
 
         public final String label;
         @ColorRes
-        public final int colorRes;
+        public final transient int colorRes;
 
         Tier(String label, @ColorRes int colorRes) {
             this.label = label;
@@ -22,6 +24,7 @@ public class Match {
     }
 
     public final Tier tier;
+    public final String date;
     public final String time;
     public final String homeTeam;
     public final String awayTeam;
@@ -30,9 +33,10 @@ public class Match {
     @Nullable
     public final String derbyWarning;
 
-    public Match(Tier tier, String time, String homeTeam, String awayTeam, String venue,
+    public Match(Tier tier, String date, String time, String homeTeam, String awayTeam, String venue,
                  String transitNote, @Nullable String derbyWarning) {
         this.tier = tier;
+        this.date = date;
         this.time = time;
         this.homeTeam = homeTeam;
         this.awayTeam = awayTeam;

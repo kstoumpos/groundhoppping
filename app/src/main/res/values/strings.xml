@@ -35,4 +35,18 @@
     <string name="nav_map">Map</string>
     <string name="nav_guide">Guide</string>
     <string name="toast_coming_soon">Coming soon</string>
+
+    <!-- Match Detail -->
+    <string name="cd_back">Back</string>
+    <string name="cd_share">Share match</string>
+    <string name="section_getting_there">Getting there</string>
+    <string name="getting_there_tip">Public transport is recommended on match day — parking near most grounds is limited.</string>
+    <string name="section_how_to_behave">How to behave</string>
+    <string name="behave_tip_1">Sit in neutral or family stands unless you\'re with a specific group of fans.</string>
+    <string name="behave_tip_2">Pyro and flares are illegal inside the ground — expect bag checks.</string>
+    <string name="behave_tip_3">Dress for the weather — most grounds are at least partly uncovered.</string>
+    <string name="section_venue_info">Venue info</string>
+    <string name="map_preview">Map preview</string>
+    <string name="action_directions">Directions</string>
+    <string name="share_match_template">%1$s vs %2$s — %3$s, %4$s. Via Groundhopping.</string>
 </resources>
