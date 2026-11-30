@@ -1,0 +1,44 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="390dp"
+    android:height="676dp"
+    android:viewportWidth="390"
+    android:viewportHeight="676">
+
+    <path android:pathData="M0,0h390v676h-390z" android:fillColor="#EAE7DE" />
+
+    <!-- parks -->
+    <path android:pathData="M36,150h86v64a10,10 0,0 1,-10 10h-66a10,10 0,0 1,-10 -10z" android:fillColor="#CFE6C4" />
+    <path android:pathData="M236,330h70v90a10,10 0,0 1,-10 10h-50a10,10 0,0 1,-10 -10z" android:fillColor="#CFE6C4" />
+    <path android:pathData="M150,470h60v46a8,8 0,0 1,-8 8h-44a8,8 0,0 1,-8 -8z" android:fillColor="#CFE6C4" />
+
+    <!-- water: Saronic Gulf -->
+    <path
+        android:pathData="M0,520 C60,480 140,560 120,620 C90,676 0,676 0,676 Z"
+        android:fillColor="#AFD9F2" />
+    <path
+        android:pathData="M0,560 C40,540 90,600 70,640 C55,676 0,676 0,676 Z"
+        android:fillColor="#9BCBEA" />
+
+    <!-- minor road grid -->
+    <path android:pathData="M0,90 L390,104" android:strokeColor="#FFFFFF" android:strokeWidth="5" />
+    <path android:pathData="M0,190 L390,178" android:strokeColor="#FFFFFF" android:strokeWidth="5" />
+    <path android:pathData="M0,300 L390,312" android:strokeColor="#FFFFFF" android:strokeWidth="5" />
+    <path android:pathData="M0,410 L390,398" android:strokeColor="#FFFFFF" android:strokeWidth="5" />
+    <path android:pathData="M0,520 L390,534" android:strokeColor="#FFFFFF" android:strokeWidth="5" />
+    <path android:pathData="M0,600 L390,590" android:strokeColor="#FFFFFF" android:strokeWidth="5" />
+    <path android:pathData="M60,0 L48,676" android:strokeColor="#FFFFFF" android:strokeWidth="5" />
+    <path android:pathData="M150,0 L168,676" android:strokeColor="#FFFFFF" android:strokeWidth="5" />
+    <path android:pathData="M250,0 L232,676" android:strokeColor="#FFFFFF" android:strokeWidth="5" />
+    <path android:pathData="M330,0 L348,676" android:strokeColor="#FFFFFF" android:strokeWidth="5" />
+
+    <!-- arterial road -->
+    <path android:pathData="M10,40 L350,640" android:strokeColor="#F6D77C" android:strokeWidth="9" android:strokeLineCap="round" />
+    <path android:pathData="M10,40 L350,640" android:strokeColor="#E0B94F" android:strokeWidth="1" />
+
+    <!-- metro line (solid, dashing unsupported in vector drawables) -->
+    <path
+        android:pathData="M20,650 C100,560 60,420 150,340 C230,270 220,160 300,70"
+        android:strokeColor="#2F7A4D"
+        android:strokeWidth="2"
+        android:fillColor="#00000000" />
+</vector>

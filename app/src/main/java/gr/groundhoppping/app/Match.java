@@ -29,18 +29,20 @@ public class Match implements Serializable {
     public final String homeTeam;
     public final String awayTeam;
     public final String venue;
+    public final String area;
     public final String transitNote;
     @Nullable
     public final String derbyWarning;
 
     public Match(Tier tier, String date, String time, String homeTeam, String awayTeam, String venue,
-                 String transitNote, @Nullable String derbyWarning) {
+                 String area, String transitNote, @Nullable String derbyWarning) {
         this.tier = tier;
         this.date = date;
         this.time = time;
         this.homeTeam = homeTeam;
         this.awayTeam = awayTeam;
         this.venue = venue;
+        this.area = area;
         this.transitNote = transitNote;
         this.derbyWarning = derbyWarning;
     }

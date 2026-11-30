@@ -1,0 +1,319 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/navy_bg"
+    tools:context=".GuideActivity">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingHorizontal="20dp"
+        android:paddingTop="26dp"
+        android:paddingBottom="14dp">
+
+        <TextView
+            style="@style/TextDisplay"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="24sp"
+            android:letterSpacing="0.02"
+            android:text="@string/guide_title" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:textSize="13sp"
+            android:textColor="@color/cream_dim"
+            android:text="@string/guide_subtitle" />
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/cream_border" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="20dp"
+            android:paddingTop="18dp"
+            android:paddingBottom="20dp">
+
+            <!-- Fan culture -->
+            <TextView
+                style="@style/TextDisplay"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="16sp"
+                android:letterSpacing="0.06"
+                android:text="@string/guide_section_fan_culture" />
+
+            <LinearLayout style="@style/GuideTip" android:layout_marginTop="14dp">
+                <ImageView style="@style/GuideTipIcon" android:src="@drawable/ic_shield_check" app:tint="@color/brand_green" />
+                <LinearLayout style="@style/GuideTipTextColumn">
+                    <TextView style="@style/GuideTipTitle" android:text="@string/guide_pick_end_title" />
+                    <TextView style="@style/GuideTipDescription" android:text="@string/guide_pick_end_desc" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout style="@style/GuideTip" android:layout_marginTop="12dp">
+                <ImageView style="@style/GuideTipIcon" android:src="@drawable/ic_alert_triangle" app:tint="@color/brand_orange" />
+                <LinearLayout style="@style/GuideTipTextColumn">
+                    <TextView style="@style/GuideTipTitle" android:text="@string/guide_rivalries_title" />
+                    <TextView style="@style/GuideTipDescription" android:text="@string/guide_rivalries_desc" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout style="@style/GuideTip" android:layout_marginTop="12dp">
+                <ImageView style="@style/GuideTipIcon" android:src="@drawable/ic_shield_check" app:tint="@color/brand_green" />
+                <LinearLayout style="@style/GuideTipTextColumn">
+                    <TextView style="@style/GuideTipTitle" android:text="@string/guide_no_politics_title" />
+                    <TextView style="@style/GuideTipDescription" android:text="@string/guide_no_politics_desc" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Getting around -->
+            <TextView
+                style="@style/TextDisplay"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="26dp"
+                android:textSize="16sp"
+                android:letterSpacing="0.06"
+                android:text="@string/guide_section_getting_around" />
+
+            <LinearLayout style="@style/GuideTip" android:layout_marginTop="14dp">
+                <ImageView style="@style/GuideTipIcon" android:src="@drawable/ic_transit" app:tint="@color/brand_green" />
+                <LinearLayout style="@style/GuideTipTextColumn">
+                    <TextView style="@style/GuideTipTitle" android:text="@string/guide_metro_title" />
+                    <TextView style="@style/GuideTipDescription" android:text="@string/guide_metro_desc" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout style="@style/GuideTip" android:layout_marginTop="12dp">
+                <ImageView style="@style/GuideTipIcon" android:src="@drawable/ic_transit" app:tint="@color/brand_green" />
+                <LinearLayout style="@style/GuideTipTextColumn">
+                    <TextView style="@style/GuideTipTitle" android:text="@string/guide_buses_title" />
+                    <TextView style="@style/GuideTipDescription" android:text="@string/guide_buses_desc" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout style="@style/GuideTip" android:layout_marginTop="12dp">
+                <ImageView style="@style/GuideTipIcon" android:src="@drawable/ic_pin" app:tint="@color/brand_green" />
+                <LinearLayout style="@style/GuideTipTextColumn">
+                    <TextView style="@style/GuideTipTitle" android:text="@string/guide_taxis_title" />
+                    <TextView style="@style/GuideTipDescription" android:text="@string/guide_taxis_desc" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Know the tiers -->
+            <TextView
+                style="@style/TextDisplay"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="26dp"
+                android:textSize="16sp"
+                android:letterSpacing="0.06"
+                android:text="@string/guide_section_tiers" />
+
+            <LinearLayout style="@style/GuideTip" android:layout_marginTop="14dp">
+                <View android:layout_width="8dp" android:layout_height="8dp" android:layout_marginTop="5dp" android:background="@drawable/bg_icon_circle" android:backgroundTint="@color/brand_orange" />
+                <LinearLayout style="@style/GuideTipTextColumn">
+                    <TextView style="@style/GuideTipTitle" android:textAllCaps="true" android:textColor="@color/brand_orange" android:text="@string/guide_tier_pro_title" />
+                    <TextView style="@style/GuideTipDescription" android:text="@string/guide_tier_pro_desc" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout style="@style/GuideTip" android:layout_marginTop="12dp">
+                <View android:layout_width="8dp" android:layout_height="8dp" android:layout_marginTop="5dp" android:background="@drawable/bg_icon_circle" android:backgroundTint="@color/brand_green" />
+                <LinearLayout style="@style/GuideTipTextColumn">
+                    <TextView style="@style/GuideTipTitle" android:textAllCaps="true" android:textColor="@color/brand_green" android:text="@string/guide_tier_amateur_title" />
+                    <TextView style="@style/GuideTipDescription" android:text="@string/guide_tier_amateur_desc" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout style="@style/GuideTip" android:layout_marginTop="12dp">
+                <View android:layout_width="8dp" android:layout_height="8dp" android:layout_marginTop="5dp" android:background="@drawable/bg_icon_circle" android:backgroundTint="@color/brand_gold" />
+                <LinearLayout style="@style/GuideTipTextColumn">
+                    <TextView style="@style/GuideTipTitle" android:textAllCaps="true" android:textColor="@color/brand_gold" android:text="@string/guide_tier_womens_title" />
+                    <TextView style="@style/GuideTipDescription" android:text="@string/guide_tier_womens_desc" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Big derbies -->
+            <TextView
+                style="@style/TextDisplay"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="26dp"
+                android:textSize="16sp"
+                android:letterSpacing="0.06"
+                android:text="@string/guide_section_derbies" />
+
+            <LinearLayout style="@style/GuideTip" android:layout_marginTop="14dp">
+                <ImageView style="@style/GuideTipIcon" android:src="@drawable/ic_alert_triangle" app:tint="@color/brand_orange" />
+                <LinearLayout style="@style/GuideTipTextColumn">
+                    <TextView style="@style/GuideTipTitle" android:text="@string/guide_derby_1_title" />
+                    <TextView style="@style/GuideTipDescription" android:text="@string/guide_derby_1_desc" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout style="@style/GuideTip" android:layout_marginTop="12dp">
+                <ImageView style="@style/GuideTipIcon" android:src="@drawable/ic_alert_triangle" app:tint="@color/brand_orange" />
+                <LinearLayout style="@style/GuideTipTextColumn">
+                    <TextView style="@style/GuideTipTitle" android:text="@string/guide_derby_2_title" />
+                    <TextView style="@style/GuideTipDescription" android:text="@string/guide_derby_2_desc" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout style="@style/GuideTip" android:layout_marginTop="12dp">
+                <ImageView style="@style/GuideTipIcon" android:src="@drawable/ic_alert_triangle" app:tint="@color/brand_orange" />
+                <LinearLayout style="@style/GuideTipTextColumn">
+                    <TextView style="@style/GuideTipTitle" android:text="@string/guide_derby_3_title" />
+                    <TextView style="@style/GuideTipDescription" android:text="@string/guide_derby_3_desc" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Safety basics -->
+            <TextView
+                style="@style/TextDisplay"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="26dp"
+                android:textSize="16sp"
+                android:letterSpacing="0.06"
+                android:text="@string/guide_section_safety" />
+
+            <LinearLayout style="@style/GuideTip" android:layout_marginTop="14dp">
+                <ImageView style="@style/GuideTipIcon" android:src="@drawable/ic_shield_check" app:tint="@color/brand_gold" />
+                <LinearLayout style="@style/GuideTipTextColumn">
+                    <TextView style="@style/GuideTipTitle" android:text="@string/guide_emergency_title" />
+                    <TextView style="@style/GuideTipDescription" android:text="@string/guide_emergency_desc" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout style="@style/GuideTip" android:layout_marginTop="12dp">
+                <ImageView style="@style/GuideTipIcon" android:src="@drawable/ic_shield_check" app:tint="@color/brand_gold" />
+                <LinearLayout style="@style/GuideTipTextColumn">
+                    <TextView style="@style/GuideTipTitle" android:text="@string/guide_bag_checks_title" />
+                    <TextView style="@style/GuideTipDescription" android:text="@string/guide_bag_checks_desc" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout style="@style/GuideTip" android:layout_marginTop="12dp">
+                <ImageView style="@style/GuideTipIcon" android:src="@drawable/ic_shield_check" app:tint="@color/brand_gold" />
+                <LinearLayout style="@style/GuideTipTextColumn">
+                    <TextView style="@style/GuideTipTitle" android:text="@string/guide_stewards_title" />
+                    <TextView style="@style/GuideTipDescription" android:text="@string/guide_stewards_desc" />
+                </LinearLayout>
+            </LinearLayout>
+
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- Bottom nav -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="68dp"
+        android:orientation="horizontal"
+        android:background="@color/navy_nav">
+
+        <LinearLayout
+            android:id="@+id/nav_radar"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:clickable="true"
+            android:focusable="true"
+            android:background="?attr/selectableItemBackground">
+
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:src="@drawable/ic_radar"
+                app:tint="@color/nav_inactive"
+                android:contentDescription="@null" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:textColor="@color/nav_inactive"
+                android:text="@string/nav_radar" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/nav_map"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:clickable="true"
+            android:focusable="true"
+            android:background="?attr/selectableItemBackground">
+
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:src="@drawable/ic_pin"
+                app:tint="@color/nav_inactive"
+                android:contentDescription="@null" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:textColor="@color/nav_inactive"
+                android:text="@string/nav_map" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/nav_guide"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:clickable="true"
+            android:focusable="true"
+            android:background="?attr/selectableItemBackground">
+
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:src="@drawable/ic_shield_check"
+                app:tint="@color/brand_orange"
+                android:contentDescription="@null" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:textColor="@color/brand_orange"
+                android:text="@string/nav_guide" />
+        </LinearLayout>
+
+    </LinearLayout>
+
+</LinearLayout>

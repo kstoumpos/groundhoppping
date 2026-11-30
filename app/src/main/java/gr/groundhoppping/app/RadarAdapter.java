@@ -22,12 +22,17 @@ public class RadarAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> 
     private static final int VIEW_TYPE_HEADER = 0;
     private static final int VIEW_TYPE_MATCH = 1;
 
-    private final List<RadarRow> rows;
+    private List<RadarRow> rows;
     private final OnMatchClickListener listener;
 
     public RadarAdapter(List<RadarRow> rows, OnMatchClickListener listener) {
         this.rows = rows;
         this.listener = listener;
+    }
+
+    public void submitRows(List<RadarRow> newRows) {
+        this.rows = newRows;
+        notifyDataSetChanged();
     }
 
     @Override
