@@ -2,4 +2,25 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+    <!-- Brand palette, from the Groundhopping Athens badge logo -->
+    <color name="navy_bg">#FF15293F</color>
+    <color name="navy_surface">#FF1E3A58</color>
+    <color name="navy_nav">#FF112135</color>
+    <color name="navy_ink">#FF15293F</color>
+
+    <color name="cream">#FFEDE3C8</color>
+    <color name="cream_dim">#FFA79C87</color>
+    <color name="cream_border">#1AEDE3C8</color>
+    <color name="cream_25">#40EDE3C8</color>
+
+    <color name="brand_orange">#FFD9692B</color>
+    <color name="brand_orange_tint">#24D9692B</color>
+    <color name="brand_green">#FF6FCB8F</color>
+    <color name="brand_green_dark">#FF2F7A4D</color>
+    <color name="brand_green_tint">#246FCB8F</color>
+    <color name="brand_gold">#FFE3B23C</color>
+    <color name="brand_gold_tint">#24E3B23C</color>
+
+    <color name="nav_inactive">#FF6E7A8A</color>
 </resources>

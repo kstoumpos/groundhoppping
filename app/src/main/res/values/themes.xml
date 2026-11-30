@@ -1,9 +1,35 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Base.Theme.Groundhoppping" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+    <!-- Base application theme. The brand is always-dark (navy/cream/orange), so this
+         does not follow the system light/dark setting. -->
+    <style name="Base.Theme.Groundhoppping" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/brand_orange</item>
+        <item name="colorOnPrimary">@color/navy_ink</item>
+        <item name="colorSecondary">@color/cream</item>
+        <item name="colorOnSecondary">@color/navy_ink</item>
+        <item name="colorSurface">@color/navy_surface</item>
+        <item name="colorOnSurface">@color/cream</item>
+        <item name="android:colorBackground">@color/navy_bg</item>
+        <item name="android:windowBackground">@color/navy_bg</item>
+        <item name="android:statusBarColor">@color/navy_bg</item>
+        <item name="android:navigationBarColor">@color/navy_nav</item>
+        <item name="android:windowLightStatusBar">false</item>
     </style>
 
     <style name="Theme.Groundhoppping" parent="Base.Theme.Groundhoppping" />
+
+    <!-- Display headings: condensed, bold, wide letter-spacing — the closest system-font
+         stand-in for the Bebas Neue lettering used in the mockups. -->
+    <style name="TextDisplay">
+        <item name="android:fontFamily">sans-serif-condensed</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">0.02</item>
+        <item name="android:textColor">@color/cream</item>
+    </style>
+
+    <style name="TextBody">
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:textColor">@color/cream_dim</item>
+    </style>
+
+    <style name="ShapeAppearance.App.Circle" parent="ShapeAppearance.Material3.Corner.Full" />
 </resources>
