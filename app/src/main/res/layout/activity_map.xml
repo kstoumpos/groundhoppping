@@ -292,6 +292,7 @@
                 android:orientation="horizontal">
 
                 <TextView
+                    android:id="@+id/map_chip_all"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:background="@drawable/bg_chip_dark"
@@ -301,9 +302,12 @@
                     android:textStyle="bold"
                     android:textColor="@color/cream"
                     android:elevation="3dp"
+                    android:clickable="true"
+                    android:focusable="true"
                     android:text="@string/filter_all" />
 
                 <TextView
+                    android:id="@+id/map_chip_pro"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="8dp"
@@ -314,9 +318,12 @@
                     android:textStyle="bold"
                     android:textColor="#FFB5500E"
                     android:elevation="3dp"
+                    android:clickable="true"
+                    android:focusable="true"
                     android:text="@string/filter_pro" />
 
                 <TextView
+                    android:id="@+id/map_chip_amateur"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="8dp"
@@ -327,9 +334,12 @@
                     android:textStyle="bold"
                     android:textColor="#FF2F7A4D"
                     android:elevation="3dp"
+                    android:clickable="true"
+                    android:focusable="true"
                     android:text="@string/filter_amateur" />
 
                 <TextView
+                    android:id="@+id/map_chip_womens"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="8dp"
@@ -340,6 +350,8 @@
                     android:textStyle="bold"
                     android:textColor="#FF8A6A0A"
                     android:elevation="3dp"
+                    android:clickable="true"
+                    android:focusable="true"
                     android:text="@string/filter_womens" />
             </LinearLayout>
         </HorizontalScrollView>

@@ -35,6 +35,7 @@
     <string name="nav_map">Map</string>
     <string name="nav_guide">Guide</string>
     <string name="toast_coming_soon">Coming soon</string>
+    <string name="empty_filter_state">No matches for this filter this week.</string>
 
     <!-- Match Detail -->
     <string name="cd_back">Back</string>
