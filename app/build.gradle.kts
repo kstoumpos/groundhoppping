@@ -38,6 +38,10 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         manifestPlaceholders["mapsApiKey"] = mapsApiKey
         buildConfigField("String", "API_BASE_URL", "\"$apiBaseUrl\"")
+        // Exposed to Java too (not just the manifest meta-data) so the app can detect at
+        // runtime that no key was ever set and say so clearly, instead of just showing a
+        // blank map with no indication why.
+        buildConfigField("boolean", "HAS_MAPS_API_KEY", if (mapsApiKey.isNotBlank()) "true" else "false")
     }
 
     buildFeatures {

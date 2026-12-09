@@ -59,6 +59,13 @@ public class MapActivity extends AppCompatActivity implements OnMapReadyCallback
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_map);
 
+        if (!BuildConfig.HAS_MAPS_API_KEY) {
+            // Without a key, the map fragment stays blank with no indication why -- the
+            // SupportMapFragment either fails to initialize or shows a bare "for developers
+            // only" placeholder, and onMapReady may never fire, so no markers render either.
+            findViewById(R.id.txt_missing_maps_key).setVisibility(View.VISIBLE);
+        }
+
         SupportMapFragment mapFragment = (SupportMapFragment)
                 getSupportFragmentManager().findFragmentById(R.id.map_fragment);
         if (mapFragment != null) {
