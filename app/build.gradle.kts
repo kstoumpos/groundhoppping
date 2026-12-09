@@ -9,18 +9,18 @@ plugins {
 // (gitignored, never committed).
 // Maps key: get one from https://console.cloud.google.com/ (enable "Maps SDK for
 // Android"), then add "MAPS_API_KEY=<your key>" to local.properties.
-// API base URL: defaults to http://groundhopping.local, but Android's mDNS (.local)
-// resolution has real gaps — it's excluded over VPN or mobile data, isn't backported to
-// Android 10/11, and doesn't work from an emulator's virtual network at all. If the app
-// can't reach the site, find the WordPress host's actual LAN IP (e.g. "ipconfig getifaddr
-// en0" on the Mac running it) and add "API_BASE_URL=http://192.168.x.x" to local.properties.
+// API base URL: defaults to the live site, https://groundhopping.gr. Override with
+// "API_BASE_URL=..." in local.properties to point at a local dev install instead (e.g.
+// http://groundhopping.local, or a LAN IP if mDNS resolution doesn't work from the
+// device/emulator you're testing with -- it has real gaps: excluded over VPN or mobile
+// data, not backported to Android 10/11, and unsupported on an emulator's virtual network).
 val localProperties = Properties()
 val localPropertiesFile = rootProject.file("local.properties")
 if (localPropertiesFile.exists()) {
     localProperties.load(FileInputStream(localPropertiesFile))
 }
 val mapsApiKey: String = localProperties.getProperty("MAPS_API_KEY", "")
-val apiBaseUrl: String = localProperties.getProperty("API_BASE_URL", "http://groundhopping.local")
+val apiBaseUrl: String = localProperties.getProperty("API_BASE_URL", "https://groundhopping.gr")
 
 android {
     namespace = "gr.groundhoppping.app"

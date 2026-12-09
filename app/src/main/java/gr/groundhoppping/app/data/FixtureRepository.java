@@ -52,6 +52,15 @@ public final class FixtureRepository {
     private static final long PAST_GRACE_MS = 3 * 60 * 60 * 1000L;
 
     private static final String[] KICKOFF_PATTERNS = {
+            // The live API returns ag_kickoff with an explicit UTC offset, e.g.
+            // "2027-04-11T17:00:00+00:00" -- these must come first and must NOT be
+            // interpreted against the Athens zone below, or every kickoff is off by
+            // however many hours Athens is ahead of the offset actually given.
+            "yyyy-MM-dd'T'HH:mm:ssXXX",
+            "yyyy-MM-dd'T'HH:mm:ssXX",
+            "yyyy-MM-dd'T'HH:mm:ssX",
+            // Fallback patterns for a bare local timestamp with no offset at all,
+            // treated as Athens wall-clock time.
             "yyyy-MM-dd'T'HH:mm:ss",
             "yyyy-MM-dd HH:mm:ss",
             "yyyy-MM-dd'T'HH:mm",
