@@ -69,6 +69,7 @@
     <string name="zoom_in">+</string>
     <string name="zoom_out">–</string>
     <string name="cd_locate">Center map on my location</string>
+    <string name="missing_maps_key">No Google Maps API key is configured.\nAdd MAPS_API_KEY to local.properties and rebuild to see map tiles and pins.</string>
     <string name="pin_label_format">%1$s · %2$s</string>
     <string name="vs_teams_format">%1$s vs %2$s</string>
 
