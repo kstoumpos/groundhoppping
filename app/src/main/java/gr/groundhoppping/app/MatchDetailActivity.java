@@ -48,7 +48,7 @@ public class MatchDetailActivity extends AppCompatActivity {
         int tierColor = ContextCompat.getColor(this, match.tier.colorRes);
 
         TextView tier = findViewById(R.id.txt_tier);
-        tier.setText(match.tier.label);
+        tier.setText(match.competitionLabel);
         tier.setTextColor(tierColor);
 
         ((TextView) findViewById(R.id.txt_home_team)).setText(match.homeTeam);

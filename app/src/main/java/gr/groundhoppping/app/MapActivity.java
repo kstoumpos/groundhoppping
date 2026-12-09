@@ -234,7 +234,7 @@ public class MapActivity extends AppCompatActivity implements OnMapReadyCallback
             View card = inflater.inflate(R.layout.item_nearby_match, strip, false);
 
             TextView tier = card.findViewById(R.id.txt_tier);
-            tier.setText(match.tier.label);
+            tier.setText(match.competitionLabel);
             tier.setTextColor(ContextCompat.getColor(this, match.tier.colorRes));
 
             ((TextView) card.findViewById(R.id.txt_teams))

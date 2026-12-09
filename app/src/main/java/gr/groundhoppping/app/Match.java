@@ -24,6 +24,10 @@ public class Match implements Serializable {
     }
 
     public final Tier tier;
+    /** The fixture's actual competition name (e.g. "Super League 1" vs "Super League 2"),
+     *  for display -- {@link Tier#label} alone can't distinguish between competitions that
+     *  share a tier. Falls back to {@code tier.label} when the real name isn't available. */
+    public final String competitionLabel;
     public final String date;
     public final String time;
     public final String homeTeam;
@@ -42,24 +46,12 @@ public class Match implements Serializable {
     @Nullable
     public final String vibeNote;
 
-    public Match(Tier tier, String date, String time, String homeTeam, String awayTeam, String venue,
-                 String area, String transitNote, @Nullable String derbyWarning) {
-        this(tier, date, time, homeTeam, awayTeam, venue, area, transitNote, derbyWarning,
-                null, null, null, null);
-    }
-
-    public Match(Tier tier, String date, String time, String homeTeam, String awayTeam, String venue,
-                 String area, String transitNote, @Nullable String derbyWarning,
-                 @Nullable Double lat, @Nullable Double lng) {
-        this(tier, date, time, homeTeam, awayTeam, venue, area, transitNote, derbyWarning,
-                lat, lng, null, null);
-    }
-
-    public Match(Tier tier, String date, String time, String homeTeam, String awayTeam, String venue,
-                 String area, String transitNote, @Nullable String derbyWarning,
-                 @Nullable Double lat, @Nullable Double lng,
+    public Match(Tier tier, String competitionLabel, String date, String time, String homeTeam,
+                 String awayTeam, String venue, String area, String transitNote,
+                 @Nullable String derbyWarning, @Nullable Double lat, @Nullable Double lng,
                  @Nullable String doorPrice, @Nullable String vibeNote) {
         this.tier = tier;
+        this.competitionLabel = competitionLabel;
         this.date = date;
         this.time = time;
         this.homeTeam = homeTeam;

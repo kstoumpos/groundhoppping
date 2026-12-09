@@ -64,7 +64,7 @@ public class MainActivity extends AppCompatActivity {
 
         swipeRefresh = findViewById(R.id.swipe_refresh);
         swipeRefresh.setColorSchemeResources(R.color.brand_orange);
-        swipeRefresh.setOnRefreshListener(this::loadMatches);
+        swipeRefresh.setOnRefreshListener(() -> loadMatches(true));
 
         chipAll = findViewById(R.id.chip_all);
         chipPro = findViewById(R.id.chip_pro);
@@ -93,12 +93,13 @@ public class MainActivity extends AppCompatActivity {
     protected void onResume() {
         super.onResume();
         // Reloads every time this screen becomes visible, not just on first create, so
-        // data doesn't go stale if the app sat backgrounded for a while.
-        loadMatches();
+        // data doesn't go stale if the app sat backgrounded for a while. Uses the repository's
+        // short-lived cache rather than forcing a full refetch on every resume.
+        loadMatches(false);
     }
 
-    private void loadMatches() {
-        FixtureRepository.loadUpcomingMatches(new FixtureRepository.Callback() {
+    private void loadMatches(boolean forceRefresh) {
+        FixtureRepository.loadUpcomingMatches(forceRefresh, new FixtureRepository.Callback() {
             @Override
             public void onSuccess(List<Match> matches) {
                 swipeRefresh.setRefreshing(false);

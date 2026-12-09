@@ -50,6 +50,14 @@ public final class FixtureRepository {
     private static final int INCLUDE_CHUNK_SIZE = 40;
     // Keep a match visible for a few hours after kickoff instead of dropping it mid-game.
     private static final long PAST_GRACE_MS = 3 * 60 * 60 * 1000L;
+    // There's no server-side filter/sort, so every load pages through every fixture (1000+
+    // and growing) just to find the ones that are upcoming. Caching the result briefly avoids
+    // redoing that full scan on every screen resume (e.g. returning from Match Detail).
+    private static final long CACHE_TTL_MS = 3 * 60 * 1000L;
+
+    @androidx.annotation.Nullable
+    private static volatile List<Match> cachedMatches;
+    private static volatile long cachedAtMillis;
 
     private static final String[] KICKOFF_PATTERNS = {
             // The live API returns ag_kickoff with an explicit UTC offset, e.g.
@@ -71,10 +79,26 @@ public final class FixtureRepository {
     private FixtureRepository() {
     }
 
+    /** Equivalent to {@link #loadUpcomingMatches(boolean, Callback)} with forceRefresh=false. */
     public static void loadUpcomingMatches(Callback callback) {
+        loadUpcomingMatches(false, callback);
+    }
+
+    /**
+     * @param forceRefresh skip the cache and always re-fetch, e.g. for an explicit
+     *                      pull-to-refresh where the user wants genuinely fresh data now.
+     */
+    public static void loadUpcomingMatches(boolean forceRefresh, Callback callback) {
+        List<Match> cached = cachedMatches;
+        if (!forceRefresh && cached != null && System.currentTimeMillis() - cachedAtMillis < CACHE_TTL_MS) {
+            MAIN_THREAD.post(() -> callback.onSuccess(cached));
+            return;
+        }
         EXECUTOR.execute(() -> {
             try {
                 List<Match> matches = fetchUpcomingMatches();
+                cachedMatches = matches;
+                cachedAtMillis = System.currentTimeMillis();
                 MAIN_THREAD.post(() -> callback.onSuccess(matches));
             } catch (Exception e) {
                 MAIN_THREAD.post(() -> callback.onFailure(e));
@@ -105,8 +129,14 @@ public final class FixtureRepository {
             if (fixture.groundId > 0) groundIds.add(fixture.groundId);
         }
 
+        Set<Integer> competitionIds = new HashSet<>();
+        for (FixtureRecord fixture : upcoming) {
+            if (fixture.competitionTermId > 0) competitionIds.add(fixture.competitionTermId);
+        }
+
         Map<Integer, NamedEntity> clubsById = fetchEntities("club", clubIds);
         Map<Integer, GroundInfo> groundsById = fetchGrounds(groundIds);
+        Map<Integer, String> competitionNames = fetchCompetitionNames(competitionIds);
 
         SimpleDateFormat dateFormat = new SimpleDateFormat("EEEE · d MMM", Locale.US);
         dateFormat.setTimeZone(ATHENS);
@@ -126,10 +156,16 @@ public final class FixtureRepository {
             String transitNote = nonEmpty(fixture.transitNote)
                     ? htmlUnescape(fixture.transitNote) : "Transit info not available yet";
 
+            String competitionLabel = competitionNames.get(fixture.competitionTermId);
+            if (!nonEmpty(competitionLabel)) {
+                competitionLabel = fixture.tier.label;
+            }
+
             Date kickoff = new Date(fixture.kickoffMillis);
             // No dedicated "derby" field exists in the schema yet, so this is always null for now.
             matches.add(new Match(
                     fixture.tier,
+                    competitionLabel,
                     dateFormat.format(kickoff),
                     timeFormat.format(kickoff),
                     homeTeam,
@@ -167,7 +203,11 @@ public final class FixtureRepository {
 
     private static FixtureRecord parseFixture(JSONObject obj) {
         FixtureRecord record = new FixtureRecord();
-        record.tier = TierMapper.fromCompetitionTerms(obj.optJSONArray("competition"));
+        JSONArray competitionIds = obj.optJSONArray("competition");
+        record.tier = TierMapper.fromCompetitionTerms(competitionIds);
+        // Each fixture carries exactly one competition term in practice; take the first.
+        record.competitionTermId = (competitionIds != null && competitionIds.length() > 0)
+                ? competitionIds.optInt(0, 0) : 0;
 
         JSONObject meta = obj.optJSONObject("meta");
         if (meta != null) {
@@ -271,6 +311,28 @@ public final class FixtureRepository {
         return result;
     }
 
+    private static Map<Integer, String> fetchCompetitionNames(Set<Integer> ids) throws Exception {
+        Map<Integer, String> result = new HashMap<>();
+        for (List<Integer> chunk : chunk(ids, INCLUDE_CHUNK_SIZE)) {
+            if (chunk.isEmpty()) {
+                continue;
+            }
+            String url = ApiConfig.BASE_URL + "/wp-json/wp/v2/competition?per_page=100&include="
+                    + joinIds(chunk) + "&_fields=id,name";
+            JSONArray array = HttpUtil.getJsonArray(url);
+            for (int i = 0; i < array.length(); i++) {
+                JSONObject obj = array.getJSONObject(i);
+                int id = obj.optInt("id", -1);
+                if (id < 0) {
+                    continue;
+                }
+                // Taxonomy terms return "name" as a plain string, unlike a post's {rendered} title.
+                result.put(id, htmlUnescape(obj.optString("name", "")));
+            }
+        }
+        return result;
+    }
+
     private static String optTitle(JSONObject obj) {
         JSONObject title = obj.optJSONObject("title");
         return title != null ? title.optString("rendered", "") : "";
@@ -337,6 +399,7 @@ public final class FixtureRepository {
 
     private static final class FixtureRecord {
         Match.Tier tier;
+        int competitionTermId;
         Long kickoffMillis;
         int homeClubId;
         int awayClubId;
