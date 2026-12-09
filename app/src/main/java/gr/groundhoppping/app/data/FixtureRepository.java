@@ -1,11 +1,18 @@
 package gr.groundhoppping.app.data;
 
+import android.content.Context;
 import android.os.Handler;
 import android.os.Looper;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
 
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
@@ -54,6 +61,10 @@ public final class FixtureRepository {
     // and growing) just to find the ones that are upcoming. Caching the result briefly avoids
     // redoing that full scan on every screen resume (e.g. returning from Match Detail).
     private static final long CACHE_TTL_MS = 3 * 60 * 1000L;
+    // Survives process death (app restart), unlike the in-memory cache above, so a cold
+    // launch can show the last known matches immediately instead of a blank spinner while
+    // the full fixture scan runs again in the background.
+    private static final String DISK_CACHE_FILE_NAME = "fixture_cache.ser";
 
     @androidx.annotation.Nullable
     private static volatile List<Match> cachedMatches;
@@ -79,31 +90,65 @@ public final class FixtureRepository {
     private FixtureRepository() {
     }
 
-    /** Equivalent to {@link #loadUpcomingMatches(boolean, Callback)} with forceRefresh=false. */
-    public static void loadUpcomingMatches(Callback callback) {
-        loadUpcomingMatches(false, callback);
+    /** Equivalent to {@link #loadUpcomingMatches(Context, boolean, Callback)} with forceRefresh=false. */
+    public static void loadUpcomingMatches(Context context, Callback callback) {
+        loadUpcomingMatches(context, false, callback);
     }
 
     /**
      * @param forceRefresh skip the cache and always re-fetch, e.g. for an explicit
      *                      pull-to-refresh where the user wants genuinely fresh data now.
      */
-    public static void loadUpcomingMatches(boolean forceRefresh, Callback callback) {
+    public static void loadUpcomingMatches(Context context, boolean forceRefresh, Callback callback) {
         List<Match> cached = cachedMatches;
         if (!forceRefresh && cached != null && System.currentTimeMillis() - cachedAtMillis < CACHE_TTL_MS) {
             MAIN_THREAD.post(() -> callback.onSuccess(cached));
             return;
         }
+        Context appContext = context.getApplicationContext();
         EXECUTOR.execute(() -> {
+            // Fresh process, nothing in memory yet: show the last successful fetch from
+            // disk right away, then keep going to fetch live data below.
+            if (!forceRefresh && cached == null) {
+                List<Match> diskCached = readDiskCache(appContext);
+                if (diskCached != null) {
+                    MAIN_THREAD.post(() -> callback.onSuccess(diskCached));
+                }
+            }
             try {
                 List<Match> matches = fetchUpcomingMatches();
                 cachedMatches = matches;
                 cachedAtMillis = System.currentTimeMillis();
+                writeDiskCache(appContext, matches);
                 MAIN_THREAD.post(() -> callback.onSuccess(matches));
             } catch (Exception e) {
                 MAIN_THREAD.post(() -> callback.onFailure(e));
             }
         });
+    }
+
+    private static void writeDiskCache(Context context, List<Match> matches) {
+        File file = new File(context.getCacheDir(), DISK_CACHE_FILE_NAME);
+        try (ObjectOutputStream out = new ObjectOutputStream(new FileOutputStream(file))) {
+            out.writeObject(new ArrayList<>(matches));
+        } catch (IOException e) {
+            // Best-effort cache -- a failed write just means the next cold start fetches live.
+        }
+    }
+
+    @androidx.annotation.Nullable
+    @SuppressWarnings("unchecked")
+    private static List<Match> readDiskCache(Context context) {
+        File file = new File(context.getCacheDir(), DISK_CACHE_FILE_NAME);
+        if (!file.exists()) {
+            return null;
+        }
+        try (ObjectInputStream in = new ObjectInputStream(new FileInputStream(file))) {
+            return (List<Match>) in.readObject();
+        } catch (Exception e) {
+            // Corrupt or incompatible (e.g. after an app update) -- ignore and fetch live.
+            return null;
+        }
     }
 
     private static List<Match> fetchUpcomingMatches() throws Exception {
