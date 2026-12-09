@@ -2,6 +2,7 @@ package gr.groundhoppping.app.data;
 
 import org.json.JSONArray;
 import org.json.JSONException;
+import org.json.JSONObject;
 
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -11,7 +12,7 @@ import java.net.HttpURLConnection;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
 
-/** Minimal GET-and-parse-JSON-array helper, built on HttpURLConnection to avoid new dependencies. */
+/** Minimal GET-and-parse-JSON helper, built on HttpURLConnection to avoid new dependencies. */
 final class HttpUtil {
 
     private static final int TIMEOUT_MS = 15_000;
@@ -20,12 +21,7 @@ final class HttpUtil {
     }
 
     static JSONArray getJsonArray(String url) throws IOException, JSONException {
-        HttpURLConnection connection = (HttpURLConnection) new URL(url).openConnection();
-        connection.setRequestMethod("GET");
-        connection.setConnectTimeout(TIMEOUT_MS);
-        connection.setReadTimeout(TIMEOUT_MS);
-        connection.setRequestProperty("Accept", "application/json");
-
+        HttpURLConnection connection = openGet(url);
         try {
             int status = connection.getResponseCode();
             if (status == HttpURLConnection.HTTP_BAD_REQUEST) {
@@ -36,11 +32,32 @@ final class HttpUtil {
             if (status != HttpURLConnection.HTTP_OK) {
                 throw new IOException("Unexpected response " + status + " from " + url);
             }
-            String body = readBody(connection.getInputStream());
-            return new JSONArray(body);
+            return new JSONArray(readBody(connection.getInputStream()));
         } finally {
             connection.disconnect();
         }
+    }
+
+    static JSONObject getJsonObject(String url) throws IOException, JSONException {
+        HttpURLConnection connection = openGet(url);
+        try {
+            int status = connection.getResponseCode();
+            if (status != HttpURLConnection.HTTP_OK) {
+                throw new IOException("Unexpected response " + status + " from " + url);
+            }
+            return new JSONObject(readBody(connection.getInputStream()));
+        } finally {
+            connection.disconnect();
+        }
+    }
+
+    private static HttpURLConnection openGet(String url) throws IOException {
+        HttpURLConnection connection = (HttpURLConnection) new URL(url).openConnection();
+        connection.setRequestMethod("GET");
+        connection.setConnectTimeout(TIMEOUT_MS);
+        connection.setReadTimeout(TIMEOUT_MS);
+        connection.setRequestProperty("Accept", "application/json");
+        return connection;
     }
 
     private static String readBody(InputStream inputStream) throws IOException {

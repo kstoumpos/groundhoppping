@@ -1,7 +1,6 @@
 package gr.groundhoppping.app;
 
 import android.content.Intent;
-import android.net.Uri;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.TextView;
@@ -18,7 +17,7 @@ import java.util.List;
 import gr.groundhoppping.app.data.ApiConfig;
 import gr.groundhoppping.app.data.BlogRepository;
 
-/** Shows recent posts from the groundhopping.gr blog; tapping one opens it in the browser. */
+/** Shows recent posts from the groundhopping.gr blog; tapping one opens it in-app. */
 public class BlogActivity extends AppCompatActivity {
 
     private List<BlogPost> allPosts = new ArrayList<>();
@@ -100,6 +99,10 @@ public class BlogActivity extends AppCompatActivity {
     }
 
     private void openPost(BlogPost post) {
-        startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(post.link)));
+        Intent intent = new Intent(this, BlogPostDetailActivity.class);
+        intent.putExtra(BlogPostDetailActivity.EXTRA_POST_ID, post.id);
+        intent.putExtra(BlogPostDetailActivity.EXTRA_TITLE, post.title);
+        intent.putExtra(BlogPostDetailActivity.EXTRA_LINK, post.link);
+        startActivity(intent);
     }
 }
