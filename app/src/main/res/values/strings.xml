@@ -34,6 +34,7 @@
     <string name="nav_radar">Radar</string>
     <string name="nav_map">Map</string>
     <string name="nav_guide">Guide</string>
+    <string name="nav_blog">Blog</string>
     <string name="toast_coming_soon">Coming soon</string>
     <string name="empty_filter_state">No matches for this filter this week.</string>
     <string name="loading_matches">Loading matches…</string>
@@ -41,6 +42,13 @@
     <string name="load_matches_error_format">Couldn\'t reach %1$s (%2$s). Make sure this device is on the same network as the site, then pull to refresh.</string>
     <string name="label_door_price">Door price</string>
     <string name="label_vibe">Match day vibe</string>
+
+    <!-- Blog -->
+    <string name="blog_title">From the Blog</string>
+    <string name="blog_subtitle">Stories from Athens grassroots football</string>
+    <string name="loading_posts">Loading posts…</string>
+    <string name="no_posts_found">No posts found.</string>
+    <string name="load_posts_error_format">Couldn\'t reach %1$s (%2$s). Pull to refresh to try again.</string>
 
     <!-- Match Detail -->
     <string name="cd_back">Back</string>

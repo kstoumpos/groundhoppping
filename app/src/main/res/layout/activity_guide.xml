@@ -314,6 +314,34 @@
                 android:text="@string/nav_guide" />
         </LinearLayout>
 
+        <LinearLayout
+            android:id="@+id/nav_blog"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:clickable="true"
+            android:focusable="true"
+            android:background="?attr/selectableItemBackground">
+
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:src="@drawable/ic_article"
+                app:tint="@color/nav_inactive"
+                android:contentDescription="@null" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:textColor="@color/nav_inactive"
+                android:text="@string/nav_blog" />
+        </LinearLayout>
+
     </LinearLayout>
 
 </LinearLayout>
