@@ -56,6 +56,11 @@
             android:name=".GuideActivity"
             android:exported="false"
             android:theme="@style/Theme.Groundhoppping" />
+
+        <activity
+            android:name=".BlogActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Groundhoppping" />
     </application>
 
 </manifest>

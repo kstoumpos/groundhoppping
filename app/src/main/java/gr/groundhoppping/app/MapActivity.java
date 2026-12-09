@@ -99,6 +99,11 @@ public class MapActivity extends AppCompatActivity implements OnMapReadyCallback
             intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
             startActivity(intent);
         });
+        findViewById(R.id.nav_blog).setOnClickListener(v -> {
+            Intent intent = new Intent(this, BlogActivity.class);
+            intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
+            startActivity(intent);
+        });
     }
 
     @Override
