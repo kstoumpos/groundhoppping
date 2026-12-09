@@ -111,7 +111,7 @@ public class RadarAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> 
             dotBackground.setTint(tierColor);
             tierDot.setBackground(dotBackground);
 
-            tier.setText(match.tier.label);
+            tier.setText(match.competitionLabel);
             tier.setTextColor(tierColor);
 
             time.setText(match.time);
