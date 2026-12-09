@@ -26,6 +26,12 @@ public final class BlogRepository {
         void onFailure(Exception error);
     }
 
+    public interface ContentCallback {
+        void onSuccess(String contentHtml);
+
+        void onFailure(Exception error);
+    }
+
     private static final ExecutorService EXECUTOR = Executors.newSingleThreadExecutor();
     private static final Handler MAIN_THREAD = new Handler(Looper.getMainLooper());
     private static final TimeZone ATHENS = TimeZone.getTimeZone("Europe/Athens");
@@ -45,6 +51,27 @@ public final class BlogRepository {
         });
     }
 
+    /** Fetches a single post's full HTML content, for in-app reading. */
+    public static void loadPostContent(int postId, ContentCallback callback) {
+        EXECUTOR.execute(() -> {
+            try {
+                String html = fetchPostContent(postId);
+                MAIN_THREAD.post(() -> callback.onSuccess(html));
+            } catch (Exception e) {
+                MAIN_THREAD.post(() -> callback.onFailure(e));
+            }
+        });
+    }
+
+    private static String fetchPostContent(int postId) throws Exception {
+        String url = ApiConfig.BASE_URL + "/wp-json/wp/v2/posts/" + postId + "?_fields=content";
+        JSONObject obj = HttpUtil.getJsonObject(url);
+        JSONObject content = obj.optJSONObject("content");
+        // Left as raw WordPress-rendered HTML -- a WebView decodes entities and tags itself,
+        // unlike the plain-text excerpt shown in the list.
+        return content != null ? content.optString("rendered", "") : "";
+    }
+
     private static List<BlogPost> fetchRecentPosts() throws Exception {
         // wp/v2/posts is already sorted newest-first by default, so no client-side
         // pagination/sorting is needed here, unlike the fixture collection.
@@ -60,14 +87,15 @@ public final class BlogRepository {
         List<BlogPost> posts = new ArrayList<>();
         for (int i = 0; i < array.length(); i++) {
             JSONObject obj = array.getJSONObject(i);
+            int id = obj.optInt("id", -1);
             String title = htmlUnescape(optRendered(obj, "title"));
             String excerpt = htmlUnescape(stripTags(optRendered(obj, "excerpt")));
             String link = obj.optString("link", "");
-            if (title.isEmpty() || link.isEmpty()) {
+            if (id < 0 || title.isEmpty() || link.isEmpty()) {
                 continue;
             }
             String dateDisplay = formatDate(obj.optString("date", ""), inputFormat, displayFormat);
-            posts.add(new BlogPost(title, excerpt, dateDisplay, link));
+            posts.add(new BlogPost(id, title, excerpt, dateDisplay, link));
         }
         return posts;
     }

@@ -61,6 +61,11 @@
             android:name=".BlogActivity"
             android:exported="false"
             android:theme="@style/Theme.Groundhoppping" />
+
+        <activity
+            android:name=".BlogPostDetailActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Groundhoppping" />
     </application>
 
 </manifest>

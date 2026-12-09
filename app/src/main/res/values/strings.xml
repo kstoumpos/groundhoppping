@@ -50,6 +50,11 @@
     <string name="no_posts_found">No posts found.</string>
     <string name="load_posts_error_format">Couldn\'t reach %1$s (%2$s). Pull to refresh to try again.</string>
 
+    <!-- Blog Post Detail -->
+    <string name="loading_post">Loading post…</string>
+    <string name="load_post_error_format">Couldn\'t load this post (%1$s). Tap to open it in the browser instead.</string>
+    <string name="cd_open_in_browser">Open in browser</string>
+
     <!-- Match Detail -->
     <string name="cd_back">Back</string>
     <string name="cd_share">Share match</string>
