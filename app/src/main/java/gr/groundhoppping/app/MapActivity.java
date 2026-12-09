@@ -124,7 +124,7 @@ public class MapActivity extends AppCompatActivity implements OnMapReadyCallback
     }
 
     private void loadMatches() {
-        FixtureRepository.loadUpcomingMatches(new FixtureRepository.Callback() {
+        FixtureRepository.loadUpcomingMatches(this, new FixtureRepository.Callback() {
             @Override
             public void onSuccess(List<Match> matches) {
                 allMatches = matches;

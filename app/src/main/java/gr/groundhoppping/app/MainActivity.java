@@ -99,7 +99,7 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void loadMatches(boolean forceRefresh) {
-        FixtureRepository.loadUpcomingMatches(forceRefresh, new FixtureRepository.Callback() {
+        FixtureRepository.loadUpcomingMatches(this, forceRefresh, new FixtureRepository.Callback() {
             @Override
             public void onSuccess(List<Match> matches) {
                 swipeRefresh.setRefreshing(false);
