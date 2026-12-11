@@ -1,39 +1,33 @@
 package gr.groundhoppping.app.data;
 
-import org.json.JSONArray;
-
-import java.util.Arrays;
-import java.util.HashSet;
-import java.util.Set;
-
 import gr.groundhoppping.app.Match;
 
-/** Maps a fixture's "competition" taxonomy term IDs to a {@link Match.Tier}. */
+/**
+ * Maps the site's tier value (ag_fixture_tier() in the theme's functions.php, returned as
+ * "tier" by /wp-json/ag/v1/upcoming) to a {@link Match.Tier}.
+ *
+ * The site works the tier out from the competition's slug, so this no longer depends on
+ * database term IDs, which differ between the local and the live site.
+ */
 final class TierMapper {
-
-    // Super League 1 and Super League 2.
-    private static final Set<Integer> PRO_TERM_IDS = new HashSet<>(Arrays.asList(49, 47));
-    // Women's Football League.
-    private static final int WOMENS_TERM_ID = 50;
 
     private TierMapper() {
     }
 
-    /** Defaults to AMATEUR — covers Gamma Ethniki and every local EPS/Category division. */
-    static Match.Tier fromCompetitionTerms(JSONArray termIds) {
-        if (termIds == null) {
+    /** Defaults to AMATEUR — covers Gamma Ethniki, every local union division and untagged fixtures. */
+    static Match.Tier fromSiteTier(String siteTier) {
+        if (siteTier == null) {
             return Match.Tier.AMATEUR;
         }
-        for (int i = 0; i < termIds.length(); i++) {
-            if (PRO_TERM_IDS.contains(termIds.optInt(i, -1))) {
+        switch (siteTier) {
+            case "sl1":
+            case "sl2":
+            case "international":
                 return Match.Tier.PRO;
-            }
-        }
-        for (int i = 0; i < termIds.length(); i++) {
-            if (termIds.optInt(i, -1) == WOMENS_TERM_ID) {
+            case "womens":
                 return Match.Tier.WOMENS;
-            }
+            default:
+                return Match.Tier.AMATEUR;
         }
-        return Match.Tier.AMATEUR;
     }
 }
